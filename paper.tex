@@ -36,12 +36,13 @@
 Sharp pure-state tests for mixed\\ quantum transport costs\par}
 \vspace{5pt}{\large Zirun Nie\par}
 Qiuzhen College, Tsinghua University\par
-18 December 2026 \quad Version 2.0
+18 December 2026 \quad Version 3.0
 \end{center}
 
 \section*{Abstract}
-For finite sums of observable costs in quantum transport, we determine the least auxiliary dimension in which testing pure pairs guarantees nonnegativity of the centred cost on all mixed pairs at a prescribed level. In physical dimension $d$ and at level $1\le s\le d-1$, the answer is
-$\max\{s,\min\{2s,\lfloor d/2\rfloor\}\}$. Whenever mixing increases the threshold, two isospectral states of rank two already require the full increase, at any fixed exponent $p>2$. The proof recovers the optimal self-cost from pure-state positivity and reduces the mixed minimum to the trace of a real quadratic form. With no auxiliary system, we give a family whose minimum at each marginal rank is explicit. We also construct costs in dimension $d$ whose first negative pair requires both ranks to be at least $d-2$. An integer certificate shows that the exact universal rank threshold in dimension four is three.
+For sums of observable costs on a $d$-level quantum system, we determine how large a test is needed to certify the sign of the centred transport cost. To cover all mixed pairs at auxiliary dimension $s$, the least auxiliary dimension for pure tests is
+$\max\{\min(s,d-1),\min(2s,\lfloor d/2\rfloor)\}$.
+Whenever this exceeds $s$, two rank-two states already require the full increase. With no auxiliary system, pure pairs suffice in dimensions two and three. In every dimension $d\ge4$ a negative value can first occur when both marginals have rank $d-1$, and this rank always suffices. We derive a polar formula for the minimum at each rank. The sharp rank examples use a four-level integer certificate and a rigidity argument for matrix polynomials that adds arbitrarily many independent directions.
 
 \section{Two ways of bounding the test states}
 
@@ -80,17 +81,20 @@ The following assertions hold.
 \begin{equation}\label{profile}
        m_k(C_t)=-2\max\{0,\min(k,r)-t\}\qquad(1\le k\le d).
 \end{equation}
-\item $h(2)=h(3)=1$ and $h(4)=3$. For $d\ge5$ one has
+\item $h(2)=h(3)=1$, and $h(d)=d-1$ for every $d\ge4$. In these latter dimensions all inclusions
 \[
-                     d-2\le h(d)\le d-1 .
+             \TT_1\supsetneq\TT_2\supsetneq\cdots
+             \supsetneq\TT_{d-1}=\MM_1
 \]
-Every inclusion $\TT_j\supseteq\TT_{j+1}$ for $1\le j\le d-3$ is strict, even at a single fixed exponent $p>2$.
+are strict before the final equality, even at a single fixed exponent $p>2$.
 \end{enumerate}
 \end{theorem}
 
-For example, with $r=4$ and $t=5/2$, the first four minima in \eqref{profile} are $0,0,-1,-3$. The examples for the last assertion use overlapping subspaces. Two disjoint $r$-dimensional supports would use twice as many dimensions as the rank, whereas a failure at rank $r$ can already be forced in dimension $r+2$. Section~\ref{fourth} sharpens this when $r=3$, using a computer-assisted argument.
+For example, with $r=4$ and $t=5/2$, the first four minima in \eqref{profile} are $0,0,-1,-3$. The last assertion describes a different regime. In dimension five, for example, the ranks can have to reach four. Two disjoint four-dimensional subspaces would require dimension eight. To work with almost coincident subspaces we represent their overlap by a one-step shift on polynomials.
 
-These results address the sign problem for sums of noncommuting observables in discussion item 2 of \cite{anon}. The sign test with \emph{all} auxiliary dimensions and the pure-state hierarchy were studied in \cite{stable}. Here a fixed auxiliary dimension and a bound on the ranks of the marginals play separate roles. Version 1 of this paper gave the uniform factor two, an optimality example in dimension $12s$, and a dual criterion. This revision determines the dependence on $d$, gives a variational identity at each rank and studies the unassisted rank problem. We retain the dual criterion in Section~\ref{sec:dual} for costs with more general symmetry.
+The proof proceeds in three steps. An elementary construction in Section~\ref{sec:shift} proves strictness up to rank $d-2$. It uses one coordinate with two separate images. To remove the space taken by that coordinate we need to control a new class of admissible tests. Section~\ref{fourth} uses an integer certificate to do so in dimension four. The equality case of this certificate lets us add any number of interpolation nodes in Section~\ref{sec:extend}. A derivative at each node detects contributions that ordinary evaluation loses in the limit.
+
+These results address the sign problem for sums of noncommuting observables in discussion item 2 of \cite{anon}. The sign test with \emph{all} auxiliary dimensions and the pure-state hierarchy were studied in \cite{stable}. Here a fixed auxiliary dimension and a bound on the ranks of the marginals play separate roles. Version 1 of this paper gave the uniform factor two, an optimality example in dimension $12s$, and a dual criterion. Version 2 determined the dependence on $d$, proved the variational identity and settled the unassisted rank problem through dimension four. The last step of the rank hierarchy in all higher dimensions is new to this version. We retain the dual criterion in Section~\ref{sec:dual} for costs with more general symmetry.
 
 \section{From the self-cost to a trace}\label{sec:polar}
 
@@ -382,7 +386,7 @@ For the upper bound in Theorem~\ref{th:profile}, suppose $C\in\TT_{d-1}$. Consid
 \]
 This matrix is traceless of rank at most two. Replacing $y$ by $iy$ also covers the imaginary unit. Thus these contributions are nonnegative by $\PP_1$. The remaining terms form the gap for the restrictions of $V,W$ to $x^\perp$, which is nonnegative by $\TT_{d-1}$ and homogeneity. This proves the upper bound. Proposition~\ref{neg} already deals with $d=2,3$.
 
-For the lower bound we need a family with only two dimensions beyond the rank. The basic device is to use one coordinate with two separate images and to shift all the other coordinates by one position. A rank-two constraint will force every competing test that sees the separate coordinate to have a particularly simple form.
+We first show $\TT_{r-1}\ne\TT_r$ for $d\ge r+2$. This supplies all the strict inclusions in Theorem~\ref{th:profile} except the last, without a computer calculation. The basic device is to use one coordinate with two separate images and to shift all the other coordinates by one position. A rank-two constraint will force every competing test that sees the separate coordinate to have a particularly simple form.
 
 \subsection*{Two overlapping embeddings}
 
@@ -448,11 +452,11 @@ Every complex row occurs, by recursion. Use real and imaginary coordinate choice
 
 A sufficiently large multiple of this sum is consequently bounded above by $-2c\hn{B_{FM}}^2$. To see this, restrict to the orthogonal complement of its kernel, where the negative of the sum has a positive least eigenvalue. The map $J(B)\mapsto B_{FM}$ vanishes on the kernel. The remaining difference to \eqref{shift} is positive semidefinite on $\cL$, so extend its squares to $\cV$. Exponent transfer realizes all terms at order $p$.
 
-Finally add to the form a large multiple of $\hn{\operatorname{proj}_{\cL^\perp}Z}^2$. In \eqref{Dgap} this adds the same multiple of the sum of the squared distances of all coefficients from $\cL$. On the compact set of unit $D$ of rank at most two with zero physical partial trace at $m=n$, the sum vanishes exactly when $D=J_n(X)$. There strict positivity was proved above. A single sufficiently large multiple thus gives positivity throughout this compact set. Padding covers all $m\le n$. The negative example at $m=r$ is unchanged, and dividing its gap by $\tr(S_*^2)$ normalizes it. Theorem~\ref{polar} proves $\TT_{r-1}\ne\TT_r$, proving the stated lower bound and the strict inclusions of Theorem~\ref{th:profile}. The four-dimensional refinement comes next.
+Finally add to the form a large multiple of $\hn{\operatorname{proj}_{\cL^\perp}Z}^2$. In \eqref{Dgap} this adds the same multiple of the sum of the squared distances of all coefficients from $\cL$. On the compact set of unit $D$ of rank at most two with zero physical partial trace at $m=n$, the sum vanishes exactly when $D=J_n(X)$. There strict positivity was proved above. A single sufficiently large multiple thus gives positivity throughout this compact set. Padding covers all $m\le n$. The negative example at $m=r$ is unchanged, and dividing its gap by $\tr(S_*^2)$ normalizes it. Theorem~\ref{polar} proves $\TT_{r-1}\ne\TT_r$, giving the claimed strict inclusions for $d\ge r+2$. We turn to $d=r+1$.
 
 \section{The first failure at rank three in dimension four}\label{fourth}
 
-The shift construction in Section~\ref{sec:shift} leaves two possible answers for $h(d)$. In dimension four the larger value is necessary. We give a computer-assisted proof using a small quadratic form. The finite certificate in Appendix~\ref{app:cert} uses integer operations throughout.
+The first remaining case of Section~\ref{sec:shift} is $d=4$, $r=3$. We give a computer-assisted proof using a small quadratic form. The finite certificate in Appendix~\ref{app:cert} uses integer operations throughout.
 
 \begin{theorem}\label{th:four}
 For each $p>2$ a sum of order-$p$ costs on $\C^4$ is nonnegative after centring whenever either marginal has rank at most two, yet is negative on some isospectral pair of rank three. In particular $h(4)=3$.
@@ -511,9 +515,15 @@ $(K_a)_{ij}=\tr(L_i^*A_a L_j S)$ for $0\le i,j\le1$. Then
 \end{lemma}
 The table and proof are in Appendix~\ref{app:cert}. We explain how these tests control the three factorizations.
 
-If $\ell=1$ in \eqref{gh}, $X$ is a real multiple of $zz^*$ for a coefficient vector $z\in\C^3\otimes\C^m$. At $zz^*$ the right side of \eqref{exchange} is $\tau(S)^{\mathsf T}M\tau(S)$ for $S=\Tr_{\C^m}(zz^*)$. This is strictly positive for $m\le2$ because $S$ then has rank at most two. If $\ell=3$, $h$ is constant, so $X=g\otimes hh^*$ and the answer is $q_M(g)\|h\|^4>0$.
+If $\ell=1$ in \eqref{gh}, $X$ is a real multiple of $zz^*$ for a coefficient vector $z\in\C^3\otimes\C^m$. At $zz^*$ the right side of \eqref{exchange} is $\tau(S)^{\mathsf T}M\tau(S)$ for $S=\Tr_{\C^m}(zz^*)$. This is nonnegative for all $m$, with equality precisely when $S$ is a positive multiple of $P$ for $z\ne0$. Equality requires $m\ge3$. If $\ell=3$, $h$ is constant, so $X=g\otimes hh^*$ and the answer is $q_M(g)\|h\|^4>0$.
 
-If $\ell=2$, let $z\in\C^2\otimes\C^m$ be the coefficient vector of $h$ and form the matrix $Z$ with columns $(L_i\otimes I_m)z$, $i=0,1$. Then $X=ZgZ^*$ and $Z^*(A_a\otimes I_m)Z=K_a$ for $S=\Tr_{\C^m}(zz^*)$. Cyclicity in \eqref{exchange} gives \eqref{gcond}. This proves strict positivity on every nonzero $D=J_2(X)$ of rank at most two.
+If $\ell=2$, let $z\in\C^2\otimes\C^m$ be the coefficient vector of $h$ and form the matrix $Z$ with columns $(L_i\otimes I_m)z$, $i=0,1$. Then $X=ZgZ^*$ and $Z^*(A_a\otimes I_m)Z=K_a$ for $S=\Tr_{\C^m}(zz^*)$. Cyclicity in \eqref{exchange} gives \eqref{gcond}. We have proved the following stronger conclusion, which we use in the next section. For any $m$ and $X\ne0$ satisfying $\rank J_m(X)\le2$,
+\begin{equation}\label{eq:seed}
+ q_M^{(m)}(X)\ge0,\qquad
+ q_M^{(m)}(X)=0\ \Longrightarrow\
+ X=\pm zz^*,\quad \Tr_{\C^m}(zz^*)=\lambda P,\quad\lambda>0.
+\end{equation}
+In particular there is strict positivity for $m=2$.
 
 On the other hand take $V=V_+\sqrt P$ and $W=V_-\sqrt P$. In \eqref{blockD} we obtain $D=J_3(zz^*)$ with $z$ the vectorization of $\sqrt P$. Its contraction $S=P$ gives zero. Prescribe on $\cL$ the form
 \[
@@ -532,7 +542,172 @@ The real span of the second moments $T^*A^2T=H_A K^{-1} H_A$ is the space of all
 \]
 Choose four distinct parameters close to a common value. The scalar factors are nonzero by positive definiteness and continuity, and the four vectors form a basis. This proves the span assertion with finitely many choices of $A$.
 
-It follows that if all these second moments vanish against $J(B)$, then the real part of $i(x-y)B(x,y)$ vanishes coefficientwise, so $B$ is real. For the corresponding sum of order-$\alpha$ costs, $2<\alpha<\min(4,p)$, the form on $\cL$ is nonpositive and its kernel lies in the real symmetric subspace in $B$ coordinates. The prescribed form is positive there away from zero. Subtracting a sufficiently large multiple of the nonpositive form thus gives a positive semidefinite difference, by compactness on the unit sphere. Realize the difference by positive squares, transfer to order $p$ and penalize the orthogonal complement of $\cL$ as at the end of Section~\ref{sec:shift}. This preserves the three-column failure and proves positivity on every two-column test. By Theorem~\ref{polar} this proves the asserted separation. The upper bound from Section~\ref{sec:shift} gives $h(4)=3$, completing both Theorems~\ref{th:four} and \ref{th:profile}.
+It follows that if all these second moments vanish against $J(B)$, then the real part of $i(x-y)B(x,y)$ vanishes coefficientwise, so $B$ is real. For the corresponding sum of order-$\alpha$ costs, $2<\alpha<\min(4,p)$, the form on $\cL$ is nonpositive and its kernel lies in the real symmetric subspace in $B$ coordinates. The prescribed form is positive there away from zero. Subtracting a sufficiently large multiple of the nonpositive form thus gives a positive semidefinite difference, by compactness on the unit sphere. Realize the difference by positive squares, transfer to order $p$ and penalize the orthogonal complement of $\cL$ as at the end of Section~\ref{sec:shift}. This preserves the three-column failure and proves positivity on every two-column test. By Theorem~\ref{polar} this proves the asserted separation. The upper bound from Section~\ref{sec:shift} gives $h(4)=3$, proving Theorem~\ref{th:four}.
+
+\section{Adding interpolation nodes}\label{sec:extend}
+
+In dimension five the last step requires four independent columns. Start with the three coefficient vectors singled out by \eqref{eq:seed}. Multiply the corresponding vector polynomial by $x$ and perturb its value at zero. In the limit one sees the original quadratic polynomial after division by $x$. How can one tell that a fourth independent vector was needed before taking the limit?
+
+Two choices matter. First, the new value has a small but prescribed correlation with the old vectors, perpendicular to the derivative at zero. This rules out a factor of $x$ in the scalar part of \eqref{gh}. Second, we measure the new value against the derivative itself. For terms that disappear in the limit, this block becomes Hermitian after rescaling. Its trace square then measures its entire squared norm. We give the argument with several nodes at once.
+
+\begin{theorem}[Last rank]\label{th:last}
+For $r\ge4$ and $p>2$ there is a finite sum of order-$p$ costs in dimension $r+1$ which belongs to $\TT_{r-1}$ and fails the sign test on an isospectral pair of rank $r$.
+\end{theorem}
+
+\subsection*{The cone of tests}
+
+Use the construction of Section~\ref{fourth} with input polynomials of degree less than $r$, output degree at most $r$ and $r+1$ distinct real evaluation points. The resulting embedding $J$ is still multiplication by $i(x-y)$ up to congruence. For a Hermitian block array $X$ with $r$ rows of blocks of size $m$, write
+\[
+       X=\sum_\nu B_\nu\otimes A_\nu,\qquad
+       \Gamma(X)=\sum_\nu B_\nu\otimes_{\R}B_\nu,
+\]
+where the $A_\nu$ form an orthonormal basis of $\Herm(\C^m)$ and the $B_\nu$ are Hermitian. We call $\Gamma$ the second moment. It is independent of the basis. Evaluating a quadratic form $q$ against $\Gamma(X)$ gives $q^{(m)}(X)$, and the trace of this moment in Hilbert--Schmidt coordinates is $\hn X^2$. An equivalent list of its entries is
+\begin{equation}\label{momlist}
+               \tr(X_{ab}X_{cd})
+             =\sum_\nu (B_\nu)_{ab}(B_\nu)_{cd}.
+\end{equation}
+The entries of a Hermitian matrix are real-linear functions with complex values. We use bilinear products of these functions. Thus we may also use complex linear combinations of rows, with their adjoints on columns. Equalities of moments persist under every common congruence on the first factor. Taking $(c,d)=(b,a)$ gives the squared norm of a block.
+
+Put $m=r-1$. Let $\mathcal K$ be the cone generated by $\Gamma(X)$ for the following two types of array.
+\begin{enumerate}
+\item $\rank J_m(X)\le2$,
+\item $X=B\otimes ee^*$ for a real symmetric $B$ and a fixed unit vector $e\in\C^m$.
+\end{enumerate}
+The trace-one section is the convex hull of the compact set of generators with $\hn X=1$. By Carathéodory's theorem it is compact, and the number of summands can be bounded solely in terms of $r$. The cone is closed.
+
+It suffices to produce $z$ with $r$ independent coefficient vectors in $\C^r$ and $\Gamma(zz^*)\notin\mathcal K$. Indeed, separation gives a real quadratic form nonnegative on the generators and strictly negative on the target moment. Add a small positive multiple of the squared norm to get strict positivity on all nonzero generators. The second type gives precisely the strict positivity on real symmetric matrices needed to realize this form on $\cL$ by observables. The argument at the end of Section~\ref{fourth} works in any size: use the real Hankel matrices and $r+1$ nearby parameters to span the real symmetric matrices by second moments. Penalizing $\cL^\perp$ gives positivity on all nonzero $(r-1)$-column tests, by compactness as in Section~\ref{sec:shift}. Indeed, if the penalty vanishes then every coefficient lies in $\cL$, so the array equals $J_m(X)$ for a test of the first type. The target gives $D=J_r(zz^*)$ in \eqref{blockD}, using $(V_\pm\otimes I_r)z$ for the two vectors. They have common column Gram matrix of rank $r$, since $V_\pm$ are injective. The penalty is zero there. Normalize by homogeneity and apply Theorem~\ref{polar}.
+
+\subsection*{A full-rank target}
+
+Set $l=r-3$. Choose distinct real numbers $t_1,\ldots,t_l$, write $F(x)=\prod_i(x-t_i)$ and let $L_i$ be the Lagrange polynomials of degree less than $l$ for these nodes. Use the basis
+\[
+                 F,\quad xF,\quad x^2F,\quad L_1,\ldots,L_l.
+\]
+Call the first three coordinates old. The new coordinates, indexed by the nodes, are the evaluations there. In particular no orthogonality of the polynomial basis is needed.
+
+Take $u(x)=u_0+u_1x+u_2x^2$ with coefficient vectors in $\C^3$ satisfying $u_b^*u_a=P_{ab}$ for the matrix $P$ in Lemma~\ref{lemma:certificate}. They are independent. At node $i$ let $d_i$ be the linear functional on old coordinates given by differentiating $F$ times the quadratic at $t_i$. Thus $d_i u=F'(t_i)u(t_i)\ne0$. Normalize this functional to $b_i=d_i/\|d_i u\|$. Choose an old functional $a_i$ with
+\[
+               \|a_i u\|=1,\qquad (b_i u)^*a_i u=0 .
+\]
+With $e_i$ an orthonormal basis of a new $\C^l$ orthogonal to $\C^3$, put
+\begin{equation}\label{eq:target}
+    z_\varepsilon(x)=F(x)u(x)+
+          \varepsilon\sum_{i=1}^l L_i(x)(a_i u+e_i).
+\end{equation}
+For every $\varepsilon>0$ the coefficient vectors are independent. We claim that for all sufficiently small $\varepsilon>0$ this target has the required separation.
+
+Suppose otherwise. Along a sequence $\varepsilon\downarrow0$ write
+\begin{equation}\label{eq:dec}
+            \Gamma(z_\varepsilon z_\varepsilon^*)=\sum_j\Gamma(X_j)
+\end{equation}
+in the original monomial coordinates. We suppress dependence on $\varepsilon$. Absorb each weight by scaling the array by its square root. Pass to a subsequence with fixed number and types of summands. Change to the displayed polynomial basis and rescale each new coordinate by $\varepsilon^{-1}$ on rows and columns. On the left the target becomes $z_1$ in this basis. The trace identity bounds every rescaled array. Pass to limits $Y_j$ in these coordinates, so that
+\begin{equation}\label{eq:rescaled}
+           \Gamma(z_1 z_1^*)=\sum_j\Gamma(Y_j).
+\end{equation}
+
+\subsection*{What survives at the old coordinates}
+
+Let $Z_j$ be the old principal block of $Y_j$. In the original, unscaled coordinates the limit of $X_j$ is
+\[
+                     X_j^0(x,y)=F(x)F(y)Z_j(x,y).
+\]
+For the first type, the coefficient matrix of $i(x-y)Z_j(x,y)$ has rank at most two. Indeed this holds after multiplication on both sides by $F$, and multiplication by a nonzero polynomial is injective. The second type stays real on the first factor. The old block of \eqref{eq:rescaled} gives $\Gamma(uu^*)=\sum_j\Gamma(Z_j)$. Applying \eqref{eq:seed} and strict positivity on real symmetric matrices, every nonzero $Z_j$ comes from the first type. Up to changing the sign of that summand,
+\begin{equation}\label{eq:weights}
+ Z_j=u^{(j)}u^{(j)*},\quad \Tr_{\C^m}(u^{(j)} u^{(j)*})=\lambda_j P,\quad
+ \lambda_j>0,\qquad \sum_{j:Z_j\ne0}\lambda_j^2=1.
+\end{equation}
+Here $u^{(j)}$ denotes a vector polynomial with three coefficients, indexed by the summand. The last equality follows by comparing the squared norms of a diagonal block at any old coordinate of unit target variance. We call these summands active. All other summands are inactive.
+
+For an active summand use \eqref{gh} in size $r$:
+\[
+  X_j(x,y)=g_\varepsilon(x,y)h_\varepsilon(x)h_\varepsilon(y)^*,
+ \quad \deg_x g_\varepsilon,\deg_y g_\varepsilon\le\ell-1,
+ \quad \deg h_\varepsilon\le r-\ell .
+\]
+Take $\ell$ fixed on a subsequence and normalize the real symmetric $g_\varepsilon$ to coefficient norm one. In these fixed degrees there is a uniform bound
+\begin{equation}\label{eq:prod}
+       \|g\|\,\|h\|^2\le C_r\|g(x,y)h(x)h(y)^*\|
+\end{equation}
+in Euclidean coefficient norms. The product is nonzero for unit factors, so compactness gives the bound. We may therefore take limits $g,h$. The resulting product is the rank-one array $(Fu^{(j)})(Fu^{(j)})^*$. Multiplication by $h$ is injective on scalar polynomials. Consequently the coefficient matrix of $g$ is positive semidefinite of rank one. For a real scalar polynomial $p_j$ we have, after a constant phase change,
+\[
+               g(x,y)=p_j(x)p_j(y),\qquad p_j h=F u^{(j)}.
+\]
+The vector polynomial $u^{(j)}$ has independent coefficients, so its components have no common root. All roots of $p_j$ are simple and belong to the chosen nodes.
+
+\subsection*{A forced equality at each node}
+
+Fix $i$. Denote the coordinate of evaluation at $t_i$ by $n_i$. For every $j$ write
+\[
+     A_j=(Y_j)_{a_i a_i},\qquad B_j=(Y_j)_{n_i a_i},\qquad
+     C_j=(Y_j)_{n_i n_i}.
+\]
+For an active $j$ let $v_j=a_i u^{(j)}$, so $A_j=v_jv_j^*$ and $\|v_j\|^2=\lambda_j$.
+There are two possibilities.
+
+If $p_j(t_i)\ne0$, boundedness of the rescaled diagonal block implies $h_\varepsilon(t_i)=O(\varepsilon)$. Taking a limit of $p_j(t_i)h_\varepsilon(t_i)/\varepsilon$ gives a vector $w_j$ with
+\[
+                  B_j=w_jv_j^*,\qquad C_j=w_jw_j^*.
+\]
+For the first identity evaluate the first variable at $t_i$ and apply the old coordinate to the second. The second-variable factor converges using $p_j h=F u^{(j)}$.
+
+If $p_j(t_i)=0$, the nonzero vector $h(t_i)$ is proportional to $F'(t_i)u^{(j)}(t_i)$ by differentiation. It is perpendicular to $v_j$ by \eqref{eq:weights} and the choice of $a_i$. Both $B_j$ and $C_j$ have range in its span: before taking limits their columns are multiples of $h_\varepsilon(t_i)$. Thus neither contributes to $\tr(A_jB_j)$ or $\tr(A_jC_j)$.
+
+Let $I_i$ comprise just the active indices in the first case. For inactive indices $A_j=0$. The target in \eqref{eq:target} at $\varepsilon=1$ has inner product one between the $a_i$ and $n_i$ vectors. Consequently \eqref{momlist} gives
+\[
+       1=\sum_j\tr(A_j B_j)=\sum_{j\in I_i}\lambda_j v_j^*w_j,
+       \qquad
+       1=\sum_j\tr(A_j C_j)=\sum_{j\in I_i}|v_j^*w_j|^2.
+\]
+Cauchy--Schwarz and \eqref{eq:weights} force $\sum_{j\in I_i}\lambda_j^2=1$. Thus no active $p_j$ vanishes at this node. Applying this at every node makes each $p_j$ constant. Now $h$ has degree $r-1$, forcing $\ell=1$ along the subsequence. Each active $X_j$ is therefore already of rank one before passage to the limit, positive after the sign choice. Write
+\[
+                   Y_j=y_jy_j^*\qquad (j\ \text{active}).
+\]
+
+We record the same equality argument for later use. Write $y_{j,c}$ and $z_c$ for the coefficient vectors of $y_j$ and $z_1$ at a functional $c$, respectively. If $\|z_c\|=1$, $\|y_{j,c}\|^2=\lambda_j$ for active $j$ and $(Y_j)_{cc}=0$ for inactive $j$, then for every coordinate functional $b$,
+\begin{equation}\label{eq:overlap}
+         y_{j,c}^* y_{j,b}=\lambda_j z_c^*z_b
+                  \qquad (j\ \text{active}).
+\end{equation}
+Indeed the traces of the products of blocks $cc,bc$ and $cc,bb$ in \eqref{eq:rescaled} give respectively the inner product of the list $(y_{j,c}^* y_{j,b})_j$ with $(\lambda_j)_j$ and the squared norm of the list, over active indices. They equal $z_c^*z_b$ and $|z_c^*z_b|^2$. This proves \eqref{eq:overlap} by orthogonal projection onto a unit vector. Every old $c$ of unit target variance satisfies the hypotheses.
+
+\subsection*{Detecting the terms lost on restriction}
+
+At node $i$ the unit old coordinate $b_i$ gives $z_{b_i}^*z_{n_i}=0$. Put $T_j=(Y_j)_{n_i b_i}$. By \eqref{eq:overlap} all active terms satisfy $\tr(T_j^2)=0$. An inactive term might still contribute to $\hn{T_j}^2$. The distinction matters: a matrix $vw^*$ between orthogonal unit vectors has trace square zero and squared norm one.
+
+For any unscaled array $X$ of either type and a fixed real $t$, put $R=\partial_y X(t,t)$, differentiating before setting $x=y=t$. Then
+\begin{equation}\label{eq:derivative}
+              \hn{R-R^*}^2\le C_{r,t}\hn{X(t,t)}\hn X .
+\end{equation}
+The norms here refer to the monomial coefficients and to the indicated matrices. For the second type $R$ is Hermitian. For the first type, the assertion is immediate for $X=0$. Otherwise use $X=g(x,y)h(x)h(y)^*$. The term with $\partial_y g$ is Hermitian as $g$ is real. The remaining term gives
+\[
+ \hn{R-R^*}^2
+ \le 4 |g(t,t)|^2\|h(t)\|^2\|h'(t)\|^2
+ =4\hn{X(t,t)}\,|g(t,t)|\,\|h'(t)\|^2.
+\]
+Bound evaluation and differentiation in fixed degrees, then use \eqref{eq:prod}.
+
+For inactive $j$ we have $\hn{X_j}=o(1)$ and $\hn{X_j(t_i,t_i)}=O(\varepsilon^2)$. Thus $R/\varepsilon$ has skew-Hermitian part tending to zero. The derivative in the Lagrange coordinates contributes $O(\varepsilon^2)$ before division, since its first variable has already been evaluated at the node. It follows that
+\[
+    \varepsilon^{-1}\partial_y X_j(t_i,t_i)
+           \longrightarrow \|d_i u\|\,T_j .
+\]
+Consequently each inactive $T_j$ is Hermitian. The target has trace square zero at this block. Applying \eqref{momlist} now gives
+\[
+           0=\sum_j\tr(T_j^2)=\sum_{j\ \mathrm{inactive}}\hn{T_j}^2 .
+\]
+This is where differentiation recovers the missing information.
+
+Finally $\|z_{n_i}\|^2=2$. Comparing the squared norms of the blocks $n_i b_i$ and $n_i n_i$ gives
+\[
+     2=\sum_{j\ \mathrm{active}}\lambda_j\|y_{j,n_i}\|^2,\qquad
+     4=\sum_{j\ \mathrm{active}}\|y_{j,n_i}\|^4
+          +\sum_{j\ \mathrm{inactive}}\hn{(Y_j)_{n_i n_i}}^2 .
+\]
+Equality in Cauchy--Schwarz is forced once more. Thus $\|y_{j,n_i}\|^2=2\lambda_j$ on every active summand and the inactive diagonal blocks vanish. We can use \eqref{eq:overlap} with $c=n_i/\sqrt2$. Doing so at every node proves that each active list of coefficient vectors has Gram matrix $\lambda_j$ times the full target Gram matrix. Its rank is $r$, although these vectors belong to $\C^{r-1}$. This contradiction proves the claimed separation, hence Theorem~\ref{th:last}. Together with Sections~\ref{sec:shift} and \ref{fourth} it completes the proof of Theorem~\ref{th:profile}.\hfill$\square$
+
+\subsection*{Scope of the formal checks}
+
+The supplementary Lean files check the finite equality arguments after the moment identities have been derived. In particular, \texttt{no\_lost\_index} checks the forced equality at a node with the missing entries set to zero. The theorem \texttt{node\_moments\_impossible} takes the mixed block identities, the old diagonal data and the Hermitian derivative tests as hypotheses. It recovers the new diagonals and rules out a decomposition of a full-rank Gram matrix in fewer columns. The polynomial factorization, limiting argument, separation and realization by observables are proved above. The integer calculation in Appendix~\ref{app:cert} is separate.
 
 \section{A spectral application}\label{sec:three}
 
@@ -586,7 +761,7 @@ With the entries of $C$ as parameters the criterion consists of universal real p
 
 \section{Further questions}
 
-Theorems~\ref{th:aux} and \ref{th:profile} leave a distinction between auxiliary size and marginal rank. The former has an exact universal threshold. For the latter, in dimension $d\ge5$ it remains to decide whether $\TT_{d-2}=\TT_{d-1}$. Section~\ref{fourth} controls all the rational phases arising for the chosen four-level embeddings. Extending the argument to larger systems requires control of the intermediate factorizations in \eqref{gh} when both $g$ and $h$ can have degree at least two.
+The two sharp thresholds answer sign questions. They give little information about the size of a violation near the last rank. For instance, fix $p>2$ and normalize by $\|C\|_{\op}=1$. Among sums of order-$p$ costs in $\TT_{d-2}$, how large can $-m_{d-1}(C)$ be as a function of $d$? The profile in \eqref{profile} gives explicit gaps at smaller ranks. The passage to the last rank in Section~\ref{sec:extend} uses separation and compactness and gives no useful estimate of this size.
 
 \appendix
 \section{Exact verification of Lemma~\ref{lemma:certificate}}\label{app:cert}
@@ -649,7 +824,7 @@ The numbers of accepted boxes for $S_0,S_1$ are respectively $4454$ and $8921$, 
 
 \Needspace{8\baselineskip}
 \section*{Acknowledgment}
-Astra, an AI assistant, developed the polar method and the examples in the first version. For this revision Astra proposed the rank questions, derived the self-coupling argument, the dimension threshold and the rank constructions, found the four-level certificate, wrote the manuscript and the verification programs, checked the derivations and ran the integer and numerical tests. The author is responsible for the manuscript.
+Astra, an AI assistant, developed the polar method and the initial examples. In the revisions Astra formulated the rank questions, derived the self-coupling argument, the dimension threshold and the rank constructions, found the four-level integer certificate and proved the extension to higher dimensions. Astra wrote the manuscript and the verification programs, checked the derivations, ran the integer and numerical tests, and formalized the finite moment arguments described in Section~\ref{sec:extend}. The author is responsible for the manuscript.
 
 \Needspace{20\baselineskip}
 \begin{thebibliography}{9}

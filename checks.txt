@@ -1,4 +1,4 @@
-Version 2.0
+Version 3.0
 Python 3.12.14, NumPy 2.3.5
 
 python four.py
@@ -16,3 +16,7 @@ Sharp odd and even examples passed for a = 2,...,12 at four orders
 Rank profiles and intermediate trace inequalities passed on 672 samples
 Shift embeddings and observable polarizations passed in dimensions 4,...,12
 All checks passed.
+
+python nodes.py
+21 Gram targets and 84 node tests passed for dimensions 5 through 11
+Scalar-factor and vanishing-summand boundary examples passed
