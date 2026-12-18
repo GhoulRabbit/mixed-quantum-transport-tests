@@ -1,4 +1,4 @@
-"""Rebuild from source in new directories and audit all named theorems in the four proof modules."""
+"""Rebuild from source in new directories and audit all named theorems in the proof modules."""
 import argparse
 import hashlib
 import os
@@ -14,17 +14,20 @@ def verify():
     parser.add_argument('--report',type=Path,default=Path('verification.txt'))
     opts=parser.parse_args()
     root=Path(__file__).resolve().parent
-    mods=[root/'RankTest'/(n+'.lean') for n in ('Projection', 'Rigidity', 'Nodes', 'ShiftBound')]+[root/'RankTest.lean']
+    mods=[root/'RankTest'/(n+'.lean') for n in ('Projection','Rigidity','Nodes','ShiftBound','Polar','Frames','Reduction','Phase','Doubling','Witness','Measurements','Inertia','Pencil','Blocks','Amplify','Cutoff','Decompose','Auxiliary','Factor','Products','Energy','Lower','Plans','Support','PureCost','Spectral','Cuts','Expansion','Transport','Density')]+[root/'RankTest.lean']
+    assert {p.relative_to(root) for p in (root/'RankTest').glob('*.lean')} == {p.relative_to(root) for p in mods[:-1]}
+    assert len(mods) == len(set(mods))
     exe=shutil.which(opts.lean) or opts.lean
     version=subprocess.check_output([exe,'--version'],cwd=root,text=True).strip()
+    if 'c44e0c8ee63ca166450922a373c7409c5d26b00b' not in (root/'lakefile.toml').read_text('utf8'):raise ValueError('Missing expected mathlib revision')
     if 'version 4.19.0,' not in version:raise ValueError(version)
     libs=[Path(p).resolve() for p in os.getenv('LEAN_PATH','').split(os.pathsep) if p]
-    libs=[p for p in libs if p!=root and not p.is_relative_to(root/'.lake'/'build') and not (p/'RankTest.olean').exists() and not (p/'RankTest'/'Projection.olean').exists()]
+    libs=[p for p in libs if p!=root and not p.is_relative_to(root/'.lake'/'build') and not (p/'RankTest.olean').exists() and not (p/'RankTest'/'Polar.olean').exists()]
     if not any((p/'Mathlib').is_dir() for p in libs):raise RuntimeError('Use lake env, or provide the pinned mathlib and dependency object directories via LEAN_PATH.')
     rec=[version,'Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.',
          'Only the named mathematical statements below are checked.','']
     expected=[]
-    with tempfile.TemporaryDirectory(prefix='last-rank-test-') as td:
+    with tempfile.TemporaryDirectory(prefix='polar-proof-') as td:
         tmp=Path(td)
         src=tmp/'src'; out=tmp/'obj'
         for d in [src,out]:(d/'RankTest').mkdir(parents=True)
@@ -47,6 +50,7 @@ def verify():
             run('-o',str(out/rel.with_suffix('.olean')),str(rel))
             rec.append(rel.as_posix()+'  SHA-256 '+hashlib.sha256(f.read_bytes()).hexdigest())
             print('Rebuilt',rel.as_posix(),flush=True)
+        assert expected and len(set(expected))==len(expected)
         audit=src/'Audit.lean'
         audit.write_text('import RankTest\n'+''.join('#print axioms '+n+'\n' for n in expected),'utf8')
         log=run(audit.name)

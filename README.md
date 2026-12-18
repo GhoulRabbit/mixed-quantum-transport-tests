@@ -16,7 +16,11 @@ This addresses the noncommuting sign problem in [discussion item 2 of Quantum tr
 
 ## Verification
 
-The integer certificate in four.py uses the Python standard library. It checks the Schur complement, the real restriction, and all 13,375 accepted boxes by exact Bernstein subdivision. NumPy checks the polynomial reduction, transport identities and higher-dimensional boundary examples. Lean 4.19.0 verifies 14 finite algebraic statements, including the last rank contradiction under the derived block moment hypotheses. Section 6 determines the sharp coefficient for overlapping shifts. Ten further Lean lemmas check the resulting scalar bound, including its equality and strictness cases. The reduction to scalar coordinates and the construction of extremizers are given in the paper. The analytic limit and realization by observable costs are proved in the paper.
+The integer certificate in four.py uses the Python standard library. It checks the Schur complement, the real restriction, and all 13,375 accepted boxes by exact Bernstein subdivision. NumPy checks the polynomial reduction, transport identities and higher-dimensional boundary examples.
+
+A Lean supplement dated 19 December 2026 proves the sufficient direction of Theorem 1 in spectral coordinates. At every auxiliary dimension meeting the bound, the pure tests imply the centred inequality for all pairs of density operators. The proof replaces each trial plan by two self-couplings and then takes an infimum. See [density_sufficient](lean/RankTest/Density.lean) and the [proof guide](lean/README.md).
+
+The 30 modules also check the polar reduction to d−1 columns and selected steps in Sections 6 and 8. The dictionary between tensor states and operator ensembles, the necessity of the threshold and the full sharpness arguments are given in the paper. The supplement leaves the v4.0 manuscript and archive unchanged.
 
 ```text
 python four.py
@@ -29,7 +33,7 @@ xelatex paper.tex
 xelatex paper.tex
 ```
 
-[Recorded results](checks.txt) · [Lean scope and rebuild](lean/README.md) · [Lean audit](lean/verification.txt). Use Python 3.10 or later with assertions enabled. The TeX source uses Times New Roman and TeX Gyre Termes Math.
+[Recorded results](checks.txt) · [Lean scope and rebuild](lean/README.md) · [Lean audit](lean/verification.txt). Use Python 3.10 or later with assertions enabled. The recorded floating-point residuals use Python 3.12.14, NumPy 2.3.5 and one OpenBLAS thread (`OPENBLAS_NUM_THREADS=1`). The last digits can vary with the numerical libraries. The TeX source uses Times New Roman and TeX Gyre Termes Math.
 
 Astra developed the arguments and examples, wrote the manuscript and the verification programs, and ran the checks. The acknowledgment in the paper details the AI contribution.
 
