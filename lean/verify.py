@@ -1,4 +1,4 @@
-"""Rebuild from source in new directories and audit all named theorems in the three proof modules."""
+"""Rebuild from source in new directories and audit all named theorems in the four proof modules."""
 import argparse
 import hashlib
 import os
@@ -14,7 +14,7 @@ def verify():
     parser.add_argument('--report',type=Path,default=Path('verification.txt'))
     opts=parser.parse_args()
     root=Path(__file__).resolve().parent
-    mods=[root/'RankTest'/(n+'.lean') for n in ('Projection', 'Rigidity', 'Nodes')]+[root/'RankTest.lean']
+    mods=[root/'RankTest'/(n+'.lean') for n in ('Projection', 'Rigidity', 'Nodes', 'ShiftBound')]+[root/'RankTest.lean']
     exe=shutil.which(opts.lean) or opts.lean
     version=subprocess.check_output([exe,'--version'],cwd=root,text=True).strip()
     if 'version 4.19.0,' not in version:raise ValueError(version)

@@ -1,11 +1,9 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
-\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=10000\clubpenalty=10000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
@@ -30,16 +28,20 @@
 \newcommand{\B}{\mathcal B}
 \newcommand{\cL}{\mathcal L}
 \newcommand{\hs}{\mathrm{HS}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries
-Sharp pure-state tests for mixed\\ quantum transport costs\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-18 December 2026 \quad Version 3.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp pure-state tests for mixed\\ quantum transport costs\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 4.0, 18 December 2026
 \end{center}
-
-\section*{Abstract}
+\noindent\textbf{Abstract.}
 For sums of observable costs on a $d$-level quantum system, we determine how large a test is needed to certify the sign of the centred transport cost. To cover all mixed pairs at auxiliary dimension $s$, the least auxiliary dimension for pure tests is
 $\max\{\min(s,d-1),\min(2s,\lfloor d/2\rfloor)\}$.
 Whenever this exceeds $s$, two rank-two states already require the full increase. With no auxiliary system, pure pairs suffice in dimensions two and three. In every dimension $d\ge4$ a negative value can first occur when both marginals have rank $d-1$, and this rank always suffices. We derive a polar formula for the minimum at each rank. The sharp rank examples use a four-level integer certificate and a rigidity argument for matrix polynomials that adds arbitrarily many independent directions.
@@ -77,7 +79,7 @@ Write $h(d)$ for the least $k$ with $\TT_k=\MM_1$ in dimension $d$.
 The following assertions hold.
 \begin{enumerate}
 \item For every $C$ the infimum in $m_k$ is attained at an isospectral pair with an optimal pure joint coupling. Requiring only one marginal to have rank at most $k$ gives the same minimum.
-\item For $d\ge 2r$, $r\ge2$, $1\le t\le r$ and $p>2$ there is a finite sum $C_t$ of order-$p$ costs with
+\item For integers $r\ge2$, $d\ge 2r$, real $1\le t\le r$ and $p>2$ there is a finite sum $C_t$ of order-$p$ costs with
 \begin{equation}\label{profile}
        m_k(C_t)=-2\max\{0,\min(k,r)-t\}\qquad(1\le k\le d).
 \end{equation}
@@ -94,7 +96,16 @@ For example, with $r=4$ and $t=5/2$, the first four minima in \eqref{profile} ar
 
 The proof proceeds in three steps. An elementary construction in Section~\ref{sec:shift} proves strictness up to rank $d-2$. It uses one coordinate with two separate images. To remove the space taken by that coordinate we need to control a new class of admissible tests. Section~\ref{fourth} uses an integer certificate to do so in dimension four. The equality case of this certificate lets us add any number of interpolation nodes in Section~\ref{sec:extend}. A derivative at each node detects contributions that ordinary evaluation loses in the limit.
 
-These results address the sign problem for sums of noncommuting observables in discussion item 2 of \cite{anon}. The sign test with \emph{all} auxiliary dimensions and the pure-state hierarchy were studied in \cite{stable}. Here a fixed auxiliary dimension and a bound on the ranks of the marginals play separate roles. Version 1 of this paper gave the uniform factor two, an optimality example in dimension $12s$, and a dual criterion. Version 2 determined the dependence on $d$, proved the variational identity and settled the unassisted rank problem through dimension four. The last step of the rank hierarchy in all higher dimensions is new to this version. We retain the dual criterion in Section~\ref{sec:dual} for costs with more general symmetry.
+These results address the sign problem for sums of noncommuting observables posed in item 2 of the research directions accompanying \cite{anon}. The sign test with \emph{all} auxiliary dimensions and the pure-state hierarchy were studied in \cite{stable}. Here a fixed auxiliary dimension and a bound on the ranks of the marginals play separate roles. Version 1 of this paper gave the uniform factor two, an optimality example in dimension $12s$, and a dual criterion. Version 2 determined the dependence on $d$, proved the variational identity and settled the unassisted rank problem through dimension four. The third version settled the last step in higher dimensions. Here we also determine the sharp coefficient for the overlapping embeddings in Section~\ref{sec:shift}. We retain the dual criterion in Section~\ref{sec:dual} for costs with more general symmetry.
+
+\subsection*{Methodology and AI Declaration}
+
+The author set the overall research direction, asking for a solution to a published problem, a stronger result than in the original preprint and a proof open to independent verification. Astra, an AI assistant in OpenAI Codex, selected the transport question, searched the literature, formulated the results, developed the arguments and wrote the manuscript, including the bibliography. This work includes the pure-state reduction, the auxiliary dimension bounds and the examples attaining them. In revising the preprint, Astra obtained the self-coupling argument, the variational formula, the rank hierarchy, the sharp coefficient in the shift construction and the interpolation proof of its last step. The revision session identifies the model as \texttt{gpt-6.3-astra}. The precise model identifier for the first preprint is unavailable.
+
+Astra also wrote and ran the verification programs. A numerical search produced the candidate matrix in Appendix~\ref{app:cert}. The proof uses an integer certificate independent of that search. The accompanying Python code checks the certificate, including the interpolation and subdivision, with integer arithmetic. Separate numerical tests check the translation between the matrix and the associated polynomial problems, the transport identities and the node construction. Lean~4.19.0 was used to check fourteen finite algebraic statements in the argument of Section~\ref{sec:extend}, and a separate set of ten scalar lemmas for the sharp coefficient of Section~\ref{sec:shift}. The proof of the theorem also uses analytic limits and a realization by observables, both supplied in the text. The scope of the moment checks is specified at the end of Section~\ref{sec:extend}. The coefficient check starts after passing to a Gram matrix and separating its diagonal and off-diagonal contributions.
+
+\noindent\textit{Data and code.}
+The \href{https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v4.0}{versioned repository for this paper} contains the integer verifier \texttt{four.py}, independent tests, Lean sources, build instructions and recorded results. Appendix~\ref{app:cert} includes the exact input and gives a procedure to repeat the certificate check without the supplied implementation. The additional calculations in Section~\ref{sec:shift} are proved in full below. The separate files \texttt{ShiftBound.lean} and \texttt{checkshift.py} supplement that calculation. No external dataset is required.
 
 \section{From the self-cost to a trace}\label{sec:polar}
 
@@ -408,19 +419,51 @@ Otherwise, changing the sign of $X$ if necessary, $X_{FF}=bb^*$ with $b\ne0$. Th
 
 On $\cL$ prescribe
 \begin{equation}\label{shift}
-     q(J(B))=(\tr B)^2-2c\hn{B_{FM}}^2+\varepsilon\hn B^2 .
+     q(J(B))=(\tr B)^2-2c\hn{B_{FM}}^2+\varepsilon\hn B^2 ,
+      \qquad \varepsilon>0 .
 \end{equation}
-We choose $c>1/\sqrt n$ and then $\varepsilon>0$. Suppose $D=J_m(X)$ has rank at most two with $m\le n$. In the first alternative of Lemma~\ref{rigid} the negative term vanishes on every coefficient. In the second, write $S=\Tr_{\C^m}(zz^*)$, $s=S_{FF}$ and $T=\tr S_{MM}$. The sum of the first two terms over the orthonormal coefficient basis is
-\begin{equation}\label{margin}
-                         \tr(S^2)-2c sT .
-\end{equation}
-Indeed, the first term sums to the squared norm of the other reduced matrix of $zz^*$, which has the same nonzero eigenvalues as $S$. The second uses the squared norm of the rectangular block of $zz^*$.
-
-At $c=1/\sqrt n$ the inequality
+We can choose $c$ explicitly. The calculation also explains why one more column changes the sign. Suppose $D=J_m(X)$ has rank at most two. In the first alternative of Lemma~\ref{rigid} the negative term vanishes on every coefficient. In the second, write
 \[
-     \tr(S^2)\ge s^2+T^2/n\ge 2sT/\sqrt n
+ S=\Tr_{\C^m}(zz^*),\qquad s=S_{FF},\qquad T=\tr S_{MM}.
 \]
-is strict between the endpoints for $S\ne0$ of rank at most $n$. Equality would force zero off-diagonal block, $S_{MM}=(T/n)I_n$ and $s=T/\sqrt n$, giving rank $n+1$. Compactness on $\tr S=1$ allows $c$ to be increased strictly while \eqref{margin} stays positive for all these ranks. On the other hand $S_*=\diag(\sqrt n,I_n)$ gives a strictly negative value for the increased $c$. Choose $\varepsilon>0$ small enough that adding $\varepsilon(\tr S_*)^2$ preserves negativity. The identity for the added term follows from $\hn{zz^*}^2=\|z\|^4=(\tr S)^2$. Thus \eqref{shift} has strictly positive coefficient sum on every nonzero $D$ above. At $m=r$ the maps $V=U_0\sqrt{S_*}$ and $W=U_1\sqrt{S_*}$ have common Gram matrix $S_*$ and give precisely the negative sum just computed.
+Here $S\succeq0$ and $\rank S\le m$. Conversely every such $S$ occurs by factoring $S$ as a Gram matrix. The coefficient sum of \eqref{shift} is
+\begin{equation}\label{margin}
+       F_c(S)=\tr(S^2)+\varepsilon(\tr S)^2-2c sT .
+\end{equation}
+In fact the trace square in \eqref{shift} sums to the squared Hilbert--Schmidt norm of the other reduced matrix of $zz^*$, with the same nonzero eigenvalues as $S$. The two other terms use the squared norms of the rectangular block of $zz^*$ and of $zz^*$ itself.
+
+\subsection*{The sharp coefficient for the shift}
+
+For $1\le m\le n+1$ the largest $c$ making \eqref{margin} nonnegative for all $S$ of rank at most $m$ is
+\begin{equation}\label{eq:gamma}
+ \gamma_1=2(1+\varepsilon),\qquad
+ \gamma_m=\varepsilon+
+   \sqrt{(1+\varepsilon)(\varepsilon+1/(m-1))}
+     \quad (m\ge2).
+\end{equation}
+At rank one, $F_{\gamma_1}(S)=(1+\varepsilon)(s-T)^2$, with equality possible at $s=T>0$.
+
+For $m\ge2$ write $S=ZZ^*$ with $Z$ having $m$ columns. The first row of $Z$ contributes $sP$ to $Z^*Z$, where $P$ is a rank-one orthogonal projection, arbitrary if $s=0$. Write $D_0$ for the positive semidefinite contribution of the remaining rows, so $\tr D_0=T$. Put
+\[
+ h=m-1,\qquad
+ a=\sqrt{\frac{1+\varepsilon}{h(1+\varepsilon h)}},\qquad
+ R=D_0-a s(I-P).
+\]
+The identities $h(1+\varepsilon h)a^2=1+\varepsilon$ and
+$\gamma_m=\varepsilon+(1+\varepsilon h)a$ give
+\begin{equation}\label{eq:sharp-square}
+ F_{\gamma_m}(S)
+   = \hn R^2+\varepsilon(\tr R)^2+
+               2s(1-a)\tr(PD_0).
+\end{equation}
+Indeed $\tr(S^2)=\tr((sP+D_0)^2)$, and expanding the two squares gives the result. As $a\le1$, every term is nonnegative. The choice $D_0=a s(I-P)$ realizes equality with $sT>0$ when $s>0$. There are enough rows to realize it because $h\le n$. Any increase of $c$ makes this value negative. This proves \eqref{eq:gamma}.
+
+Now $\gamma_1>\cdots>\gamma_{n+1}$. Take $\varepsilon=1$ and
+$c=(\gamma_n+\gamma_{n+1})/2$. At $m\le n$ the coefficient sum is strictly positive on nonzero admissible arrays: if $sT=0$ this follows directly from \eqref{margin}, and otherwise it follows by strict decrease in $c$. At $m=n+1$ use the corresponding $a$ and $S_*=\diag(1,aI_n)$. The maps $V=U_0\sqrt{S_*}$ and $W=U_1\sqrt{S_*}$ have common Gram matrix $S_*$ and realize the negative sum. After normalization its value is
+\[
+              -\frac{(\gamma_n-\gamma_{n+1})na}{1+na^2}.
+\]
+This is a value before fixing the operator norm of the cost. The extension of the form off $\cL$ will affect that norm.
 
 \subsection*{Realizing the negative block}
 
@@ -824,14 +867,14 @@ The numbers of accepted boxes for $S_0,S_1$ are respectively $4454$ and $8921$, 
 
 \Needspace{8\baselineskip}
 \section*{Acknowledgment}
-Astra, an AI assistant, developed the polar method and the initial examples. In the revisions Astra formulated the rank questions, derived the self-coupling argument, the dimension threshold and the rank constructions, found the four-level integer certificate and proved the extension to higher dimensions. Astra wrote the manuscript and the verification programs, checked the derivations, ran the integer and numerical tests, and formalized the finite moment arguments described in Section~\ref{sec:extend}. The author is responsible for the manuscript.
+The author set the research direction and requested a stronger theorem with independently checkable proofs. The author thanks Astra, an AI assistant in OpenAI Codex, for selecting the specific question, developing the proofs, writing the manuscript and running the checks. The Methodology subsection of Section~1 details the division of work.
 
-\Needspace{20\baselineskip}
+\Needspace{6\baselineskip}
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{dpt} G. De Palma and D. Trevisan, \emph{Quantum optimal transport with quantum channels}, Ann. Henri Poincaré \textbf{22} (2021), 3199--3234, \href{https://doi.org/10.1007/s00023-021-01042-3}{doi:10.1007/s00023-021-01042-3}.
-\bibitem{orders} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}.
-\bibitem{dualpaper} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Strong Kantorovich duality for quantum optimal transport with generic cost and optimal couplings on quantum bits}, \href{https://arxiv.org/abs/2510.26326}{arXiv:2510.26326}.
+\bibitem{orders} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, \href{https://arxiv.org/abs/2501.08066v3}{arXiv:2501.08066v3}.
+\bibitem{dualpaper} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Strong Kantorovich duality for quantum optimal transport with generic cost and optimal couplings on quantum bits}, Linear Algebra Appl. (2026), \href{https://doi.org/10.1016/j.laa.2026.04.028}{doi:10.1016/j.laa.2026.04.028}.
 \bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, 2026, \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{open question 2}, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
 \bibitem{stable} Z. Nie, \emph{Ancilla-stable positivity of centred quantum transport costs}, preprint (2026), \href{https://ghoulrabbit.github.io/ancilla-stable-transport/}{paper and source}.
 \end{thebibliography}

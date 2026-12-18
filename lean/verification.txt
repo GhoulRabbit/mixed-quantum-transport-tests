@@ -5,7 +5,8 @@ Only the named mathematical statements below are checked.
 RankTest/Projection.lean  SHA-256 32536389228cdd45b29cda6031853ad10a02dd86561c3135fe81cbfa210a6d1a
 RankTest/Rigidity.lean  SHA-256 d4f400ec6475756798b936db566c45fdef48c6d9476309ff09a116f3abee5046
 RankTest/Nodes.lean  SHA-256 a18741c32ab47b173de061150b2cc1a7bcbdfd220c2b45c5018b8cc9803c19fb
-RankTest.lean  SHA-256 acc2b3622ad4e074ce966658fb179c33bcfb661d21816dc95e1b6262d837e031
+RankTest/ShiftBound.lean  SHA-256 75d7ffb449cc46cd19051e53d783291c9f7bde92564657af3e9e036125c7377f
+RankTest.lean  SHA-256 a9d92053950b8e179379823ccc2cf159ba133582131cfbce24ed4cd4a32c3795
 
 LastRank.all_zero  [Classical.choice, Quot.sound, propext]
 LastRank.real_concentration  [Classical.choice, Quot.sound, propext]
@@ -21,6 +22,16 @@ LastRank.gram_dimension  [Classical.choice, Quot.sound, propext]
 LastRank.strict_rank_obstruction  [Classical.choice, Quot.sound, propext]
 LastRank.recover_coordinate  [Classical.choice, Quot.sound, propext]
 LastRank.node_moments_impossible  [Classical.choice, Quot.sound, propext]
+ShiftBound.first_column  [Classical.choice, Quot.sound, propext]
+ShiftBound.first_sharp  [Classical.choice, Quot.sound, propext]
+ShiftBound.scale_props  [Classical.choice, Quot.sound, propext]
+ShiftBound.strictly_decreases  [Classical.choice, Quot.sound, propext]
+ShiftBound.first_step  [Classical.choice, Quot.sound, propext]
+ShiftBound.center_diagonal  [Classical.choice, Quot.sound, propext]
+ShiftBound.complete_square  [Classical.choice, Quot.sound, propext]
+ShiftBound.lower  [Classical.choice, Quot.sound, propext]
+ShiftBound.attain  [Classical.choice, Quot.sound, propext]
+ShiftBound.sharp  [Classical.choice, Quot.sound, propext]
 
-3 proof modules, one aggregate import, 14 theorems.
+4 proof modules, one aggregate import, 24 theorems.
 Exit status 0.

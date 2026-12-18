@@ -1,6 +1,6 @@
 # Sharp pure-state tests for mixed quantum transport costs
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 3.0 · 18 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 4.0 · 18 December 2026
 
 [Paper page](https://ghoulrabbit.github.io/mixed-quantum-transport-tests/) · [PDF](paper.pdf) · [TeX](paper.tex) · [Citation file](CITATION.cff)
 
@@ -16,13 +16,14 @@ This addresses the noncommuting sign problem in [discussion item 2 of Quantum tr
 
 ## Verification
 
-The integer certificate in four.py uses the Python standard library. It checks the Schur complement, the real restriction, and all 13,375 accepted boxes by exact Bernstein subdivision. NumPy checks the polynomial reduction, transport identities and higher-dimensional boundary examples. Lean 4.19.0 verifies 14 finite algebraic statements, including the last rank contradiction under the derived block moment hypotheses. The analytic limit and realization by observable costs are proved in the paper.
+The integer certificate in four.py uses the Python standard library. It checks the Schur complement, the real restriction, and all 13,375 accepted boxes by exact Bernstein subdivision. NumPy checks the polynomial reduction, transport identities and higher-dimensional boundary examples. Lean 4.19.0 verifies 14 finite algebraic statements, including the last rank contradiction under the derived block moment hypotheses. Section 6 determines the sharp coefficient for overlapping shifts. Ten further Lean lemmas check the resulting scalar bound, including its equality and strictness cases. The reduction to scalar coordinates and the construction of extremizers are given in the paper. The analytic limit and realization by observable costs are proved in the paper.
 
 ```text
 python four.py
 python crosscheck.py
 python check_transport.py
 python nodes.py
+python checkshift.py
 xelatex paper.tex
 xelatex paper.tex
 xelatex paper.tex
@@ -34,6 +35,8 @@ Astra developed the arguments and examples, wrote the manuscript and the verific
 
 ## Versions and citation
 
-Zirun Nie. Sharp pure-state tests for mixed quantum transport costs. Preprint, version 3.0, 18 December 2026. https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v3.0
+Zirun Nie. Sharp pure-state tests for mixed quantum transport costs. Preprint, version 4.0, 18 December 2026. https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v4.0
 
 [Version 1.0, 6 December 2026](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/6637f588162416460b96e8e3834b8e4dc8273357) contains the uniform factor two, its sharpness in dimension 12s, and the dual criterion. [Version 2.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v2.0) determines the threshold for each d and s, proves the canonical self-coupling criterion, and adds the rank constructions and the four-dimensional certificate. [Version 3.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v3.0) resolves the last marginal-rank question in every dimension and adds a partial Lean verification.
+
+[Version 4.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v4.0) adds the sharp coefficient, the scalar Lean proof and the shift comparisons.
