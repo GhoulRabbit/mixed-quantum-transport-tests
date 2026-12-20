@@ -14,7 +14,7 @@ def verify():
     parser.add_argument('--report',type=Path,default=Path('verification.txt'))
     opts=parser.parse_args()
     root=Path(__file__).resolve().parent
-    mods=[root/'RankTest'/(n+'.lean') for n in ('Projection','Rigidity','Nodes','ShiftBound','Polar','Frames','Reduction','Phase','Doubling','Witness','Measurements','Inertia','Pencil','Blocks','Amplify','Cutoff','Decompose','Auxiliary','Factor','Products','Energy','Lower','Plans','Support','PureCost','Spectral','Cuts','Expansion','Transport','Density')]+[root/'RankTest.lean']
+    mods=[root/'RankTest'/(n+'.lean') for n in ('Projection','Rigidity','Nodes','ShiftBound','Polar','Frames','Reduction','Phase','Doubling','Witness','Measurements','Inertia','Pencil','Blocks','Amplify','Cutoff','Decompose','Auxiliary','Factor','Products','Energy','Lower','Plans','Support','PureCost','Spectral','Cuts','Expansion','Transport','Density','TwoRanges','Removal','Window','LocalJet','MomentLimit','Replica')]+[root/'RankTest.lean']
     assert {p.relative_to(root) for p in (root/'RankTest').glob('*.lean')} == {p.relative_to(root) for p in mods[:-1]}
     assert len(mods) == len(set(mods))
     exe=shutil.which(opts.lean) or opts.lean

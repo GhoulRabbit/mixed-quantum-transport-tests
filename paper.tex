@@ -4,6 +4,7 @@
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
 \setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
@@ -39,73 +40,99 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Sharp pure-state tests for mixed\\ quantum transport costs\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 4.0, 18 December 2026
+\vspace{3pt}Version 5.0, 20 December 2026
 \end{center}
+
 \noindent\textbf{Abstract.}
-For sums of observable costs on a $d$-level quantum system, we determine how large a test is needed to certify the sign of the centred transport cost. To cover all mixed pairs at auxiliary dimension $s$, the least auxiliary dimension for pure tests is
-$\max\{\min(s,d-1),\min(2s,\lfloor d/2\rfloor)\}$.
-Whenever this exceeds $s$, two rank-two states already require the full increase. With no auxiliary system, pure pairs suffice in dimensions two and three. In every dimension $d\ge4$ a negative value can first occur when both marginals have rank $d-1$, and this rank always suffices. We derive a polar formula for the minimum at each rank. The sharp rank examples use a four-level integer certificate and a rigidity argument for matrix polynomials that adds arbitrarily many independent directions.
+We determine the least pure-state test dimension for nonnegativity of centred quantum transport on mixed pairs. At physical dimension $d$ and auxiliary dimension $s$ the answer is $\max\{\min(s,d-1),\min(2s,\lfloor d/2\rfloor)\}$. For unassisted mixed pairs, testing marginal ranks up to $d-1$ is necessary and sufficient from dimension four onward. We quantify the failure of smaller tests. At any fixed order $p>2$, checking rank $k$ leaves a uniformly vanishing error on costs of norm one exactly when $k/d\to1$. For $k=d-2$ the worst error is at most $(2\pi^2+o(1))/d^3$ and at least an inverse power of $d$. The upper bound comes from deleting a direction in a short spectral arc. For the lower bound we separate matrix moments in a smaller dimension, then amplify the example while controlling both the rank and the operator norm.
 
-\section{Two ways of bounding the test states}
+\section{Tests on pure states and on low-rank marginals}
 
-For a three-level system the following procedure works. Compute the centred transport cost on pure states, where there is only one coupling to consider. If all answers are nonnegative, they remain so on every mixed pair. On a four-level system the same procedure can miss a negative value even for two states that are uniform on two-dimensional subspaces. The difficulty lies in centring. A trial coupling bounds the transport cost from above, but two more minimizations enter with a minus sign.
+Suppose a centred transport cost is known to be nonnegative whenever one of the states omits two dimensions of the ambient space. How negative could it be on the remaining pairs? In dimension four there are costs for which every test up to rank two passes and a rank-three pair fails. In large dimensions the same one-step failure persists, but its size is at most cubic in the reciprocal dimension. In contrast, omitting even a small fixed fraction of the dimensions allows an error bounded away from zero. The change of scale is the subject of this paper.
 
-We use the coupling convention of De Palma and Trevisan \cite{dpt} and the order-$p$ costs of Bunth, Pitrik, Titkos and Virosztek \cite{orders}.
-Fix a complex Hilbert space $H$ of finite dimension $d\ge2$. Use $\bar H$ for its conjugate, and identify $H\otimes\bar H$ with Hilbert--Schmidt operators by $v\otimes\bar w\leftrightarrow vw^*$. For a Hermitian observable $A$, set $\Delta_A=A\otimes I-I\otimes\bar A$ and $G_p(A)=|\Delta_A|^p$ for $p>0$. An \emph{observable cost} is a finite positive sum of these operators, allowing different exponents. A coupling of two density matrices $\rho,\sigma$ has marginals $\sigma,\bar\rho$ in that order. Write $L_C(\rho,\sigma)$ for the minimum expectation of $C$ over such couplings, and put
+We use the convention of De Palma and Trevisan \cite{dpt} and the observable costs of Bunth, Pitrik, Titkos and Virosztek \cite{orders}. Let $H$ be a complex Hilbert space of dimension $d\ge2$. Identify $H\otimes\bar H$ with the Hilbert--Schmidt operators by $v\otimes\bar w\leftrightarrow vw^*$. For a Hermitian $A$ put
 \[
- S_C(\rho,\sigma)=L_C(\rho,\sigma)
-      -\tfrac12 L_C(\rho,\rho)-\tfrac12 L_C(\sigma,\sigma).
+  \Delta_A=A\otimes I-I\otimes\bar A,\qquad G_p(A)=|\Delta_A|^p\qquad(p>0).
 \]
-At level $s$, replace $A$ by $\widehat A=A\otimes I_s$ in each cost. Denote the resulting cost by $C^{[s]}$. Let $\PP_s$ and $\MM_s$ consist of the observable costs for which $S_{C^{[s]}}$ is nonnegative on every pair of pure and every pair of arbitrary states, respectively. The inclusions in each sequence run downwards as $s$ increases, by embedding a smaller ancillary space isometrically in a larger one. Couplings are supported on the supports of their marginals.
+Write $\mathcal C_p$ for the cone of finite positive sums of $G_p(A)$. We also allow sums with different exponents and call any such sum an observable cost. A coupling of density matrices $\rho,\sigma$ has marginals $\sigma,\bar\rho$ in that order. Let $L_C(\rho,\sigma)$ be the minimum expectation of $C$ in a coupling. We study
+\[
+ S_C(\rho,\sigma)=L_C(\rho,\sigma)-\tfrac12 L_C(\rho,\rho)-\tfrac12 L_C(\sigma,\sigma).
+\]
+A trial coupling bounds the first term from above. The two subtracted minima are the obstacle to reading off even the sign from a single plan.
 
+At auxiliary dimension $s$ replace $A$ by $\widehat A=A\otimes I_s$ in each cost, obtaining $C^{[s]}$. Write $\PP_s$ for the observable costs with $S_{C^{[s]}}\ge0$ on all pure pairs, and $\MM_s$ for those passing all mixed and pure pairs. Each family decreases with $s$, since couplings are supported on the supports of their marginals.
+
+\Needspace{5\baselineskip}
 \begin{theorem}[Auxiliary dimension]\label{th:aux}
-Fix $d\ge2$ and positive integers $s,t$. The implication
-$\PP_t\subseteq\MM_s$ holds precisely when
+For positive integers $s,t$ the implication $\PP_t\subseteq\MM_s$ holds precisely when
 \begin{equation}\label{threshold}
  t\ge k(d,s):=\max\{\min(s,d-1),\ \min(2s,\lfloor d/2\rfloor)\}.
 \end{equation}
-If $t<k(d,s)$, the implication fails within sums at any one prescribed exponent $p>2$. When $s\le t<k(d,s)$ a negative pair can be taken uniform on two subspaces of dimension two.
+Below this threshold the implication fails in each $\mathcal C_p$, $p>2$. When $s\le t<k(d,s)$ the negative pair can be uniform on two subspaces of dimension two.
 \end{theorem}
 
-The two terms in \eqref{threshold} have different origins. A pure test at the target level is necessary even before one permits mixing. The second term measures how much further mixing can take the calculation. For instance, the smallest physical dimension requiring the full increase from $s$ to $2s$ is $4s$. In dimension six, level two requires pure tests at level three. We realize this odd threshold by retaining just one complex entry in the last block.
+For example, with $d=6$ and $s=2$ the test dimension is three. The first term in \eqref{threshold} covers pure pairs at the target level. The second measures the extra cost of mixing. Dimension $4s$ is the first that can require the full increase from $s$ to $2s$.
 
-One can also control rank directly, with no auxiliary system. Let $\TT_k$ denote the costs with $S_C\ge0$ on all pairs of rank at most $k$ on $H$, and set
+Now fix $s=1$. For positive integers $j$ write
 \[
- m_k(C)=\inf_{\max(\rank\rho,\rank\sigma)\le k} S_C(\rho,\sigma).
+   m_j(C)=\inf_{\max(\rank\rho,\rank\sigma)\le j}S_C(\rho,\sigma),
+   \qquad \TT_j=\{C:m_j(C)=0\}.
 \]
-Write $h(d)$ for the least $k$ with $\TT_k=\MM_1$ in dimension $d$.
+The zero in this definition is forced by equal marginals. Let $h(d)$ be the least $j$ with $\TT_j=\MM_1$.
 
+\Needspace{5\baselineskip}
 \begin{theorem}[Marginal ranks]\label{th:profile}
 The following assertions hold.
 \begin{enumerate}
-\item For every $C$ the infimum in $m_k$ is attained at an isospectral pair with an optimal pure joint coupling. Requiring only one marginal to have rank at most $k$ gives the same minimum.
-\item For integers $r\ge2$, $d\ge 2r$, real $1\le t\le r$ and $p>2$ there is a finite sum $C_t$ of order-$p$ costs with
+\item For every observable cost, $m_j$ is attained at an isospectral pair with an optimal pure joint coupling. Bounding the rank of only one marginal gives the same minimum.
+\item For $r\ge2$, $d\ge2r$, $1\le t\le r$ real and $p>2$, there is a cost $C_t\in\mathcal C_p$ with $\|C_t\|_{\op}=1$ and, writing $b=2^{p-2}$,
 \begin{equation}\label{profile}
-       m_k(C_t)=-2\max\{0,\min(k,r)-t\}\qquad(1\le k\le d).
+     -m_j(C_t)=\frac{b-1}{b-r^{-2}}\,
+        \frac{(\min(j,r)-t)_+}{2r}
+             \qquad(1\le j\le d).
 \end{equation}
-\item $h(2)=h(3)=1$, and $h(d)=d-1$ for every $d\ge4$. In these latter dimensions all inclusions
+\item We have $h(2)=h(3)=1$ and $h(d)=d-1$ for $d\ge4$. In the latter case every inclusion
 \[
-             \TT_1\supsetneq\TT_2\supsetneq\cdots
-             \supsetneq\TT_{d-1}=\MM_1
+          \TT_1\supsetneq\TT_2\supsetneq\cdots
+          \supsetneq\TT_{d-1}=\MM_1
 \]
-are strict before the final equality, even at a single fixed exponent $p>2$.
+before the equality is strict even at one prescribed $p>2$.
 \end{enumerate}
 \end{theorem}
 
-For example, with $r=4$ and $t=5/2$, the first four minima in \eqref{profile} are $0,0,-1,-3$. The last assertion describes a different regime. In dimension five, for example, the ranks can have to reach four. Two disjoint four-dimensional subspaces would require dimension eight. To work with almost coincident subspaces we represent their overlap by a one-step shift on polynomials.
+For $p>2$ and $1\le k<j\le d$ define the worst loss after testing rank $k$ by
+\[
+  W_p(d;k,j)=\sup_{\substack{C\in\mathcal C_p\cap\TT_k\\\|C\|_{\op}\le1}} -m_j(C).
+\]
+The unit ball fixes the scale. The same supremum results with norm exactly one, by scaling and the existence of nonzero quadratic costs in $\mathcal C_p$.
 
-The proof proceeds in three steps. An elementary construction in Section~\ref{sec:shift} proves strictness up to rank $d-2$. It uses one coordinate with two separate images. To remove the space taken by that coordinate we need to control a new class of admissible tests. Section~\ref{fourth} uses an integer certificate to do so in dimension four. The equality case of this certificate lets us add any number of interpolation nodes in Section~\ref{sec:extend}. A derivative at each node detects contributions that ordinary evaluation loses in the limit.
+\Needspace{5\baselineskip}
+\begin{theorem}[Accuracy of rank tests]\label{th:accuracy}
+Suppose $d\ge4$, $R=\min(j,d-1)$ and $k<R$. Set $\eta=\min(1,p-2)$. There are absolute constants $c>0$ and $M<\infty$ such that
+\begin{equation}\label{acc}
+ c\,\eta\left(\frac{R-k}{R}\right)^M
+ \ \le\ W_p(d;k,j)\
+ \le\ \min\left\{1,\ 40\eta,\ 16^3\frac{R-k}{R}\left(\frac{d-k}{d}\right)^2\right\}.
+\end{equation}
+For $k>1$ there is also the bound $(R-k)/(k-1)$. At the last step, for $d\ge9$,
+\begin{equation}\label{eq:last}
+  W_p(d;d-2,d)=W_p(d;d-2,d-1)
+       \le \frac{2\pi^2}{d^2(d-4)},
+\end{equation}
+uniformly in $p$. For $k=d-1$ the loss is zero.
+\end{theorem}
 
-These results address the sign problem for sums of noncommuting observables posed in item 2 of the research directions accompanying \cite{anon}. The sign test with \emph{all} auxiliary dimensions and the pure-state hierarchy were studied in \cite{stable}. Here a fixed auxiliary dimension and a bound on the ranks of the marginals play separate roles. Version 1 of this paper gave the uniform factor two, an optimality example in dimension $12s$, and a dual criterion. Version 2 determined the dependence on $d$, proved the variational identity and settled the unassisted rank problem through dimension four. The third version settled the last step in higher dimensions. Here we also determine the sharp coefficient for the overlapping embeddings in Section~\ref{sec:shift}. We retain the dual criterion in Section~\ref{sec:dual} for costs with more general symmetry.
+In particular, for any fixed $p>2$, uniform accuracy along a sequence of dimensions tending to infinity is equivalent to $k/R\to1$. Taking $j=d$ answers the question for unrestricted pairs. At $d\ge2j$ the order in the omitted fraction is linear for fixed $p$, by \eqref{profile} with $r=j$, $t=k$ and the last upper bound for $k>1$. At fixed positive omitted fraction the worst loss has order $p-2$ as $p\downarrow2$, uniformly in the dimensions. The optimal power at the last step remains open.
 
-\subsection*{Methodology and AI Declaration}
+The first difficulty is visible already at rank three in dimension four. The construction for \eqref{profile} puts the two ranges in disjoint copies of a three-dimensional space. They now have to overlap in at least two dimensions. An integer certificate supplies a four-dimensional example with a rigid equality case. We preserve that case when adding coordinates by examining a matrix of values and derivatives at each interpolation node. A second difficulty arises even after obtaining an inverse-power gap. A bound in powers of $d$ gives no uniform loss when $k$ is, for example, $0.99d$. The amplification argument in Section~\ref{sec:amplify} reduces the size of the interpolation problem to order $d/(d-k)$ for unrestricted pairs.
 
-The author set the overall research direction, asking for a solution to a published problem, a stronger result than in the original preprint and a proof open to independent verification. Astra, an AI assistant in OpenAI Codex, selected the transport question, searched the literature, formulated the results, developed the arguments and wrote the manuscript, including the bibliography. This work includes the pure-state reduction, the auxiliary dimension bounds and the examples attaining them. In revising the preprint, Astra obtained the self-coupling argument, the variational formula, the rank hierarchy, the sharp coefficient in the shift construction and the interpolation proof of its last step. The revision session identifies the model as \texttt{gpt-6.3-astra}. The precise model identifier for the first preprint is unavailable.
+These questions concern the sign problem for noncommuting sums in item 2 of the research directions of \cite{anon}. The companion paper \cite{stable} studies pure tests after changing the auxiliary dimension. Here we vary the ranks of the actual marginals, so the minimization over couplings is essential. The earlier versions of this paper established the qualitative thresholds and the polar formula. This version gives the normalized profile \eqref{profile}, the bounds \eqref{acc}--\eqref{eq:last} and a new proof of the higher-dimensional separation. Appendix~\ref{sec:shift} retains the explicit coefficient for two overlapping embeddings from version 4.
 
-Astra also wrote and ran the verification programs. A numerical search produced the candidate matrix in Appendix~\ref{app:cert}. The proof uses an integer certificate independent of that search. The accompanying Python code checks the certificate, including the interpolation and subdivision, with integer arithmetic. Separate numerical tests check the translation between the matrix and the associated polynomial problems, the transport identities and the node construction. Lean~4.19.0 was used to check fourteen finite algebraic statements in the argument of Section~\ref{sec:extend}, and a separate set of ten scalar lemmas for the sharp coefficient of Section~\ref{sec:shift}. The proof of the theorem also uses analytic limits and a realization by observables, both supplied in the text. The scope of the moment checks is specified at the end of Section~\ref{sec:extend}. The coefficient check starts after passing to a Gram matrix and separating its diagonal and off-diagonal contributions.
+\subsection*{Methodology and AI declaration}
+The author set the research direction and requested successively stronger results and independent checks. Astra, an AI assistant in OpenAI Codex, selected the specific question, searched the literature, developed the constructions and proofs, wrote the text and prepared and ran the verification programs. This includes the numerical search for the four-dimensional certificate and the subsequent proof by integer arithmetic. The same division of work applies to the present revision. The version 4 session recorded \texttt{gpt-6.3-astra}. We use no model identifier for sessions without a confirmed version.
 
 \noindent\textit{Data and code.}
-The \href{https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v4.0}{versioned repository for this paper} contains the integer verifier \texttt{four.py}, independent tests, Lean sources, build instructions and recorded results. Appendix~\ref{app:cert} includes the exact input and gives a procedure to repeat the certificate check without the supplied implementation. The additional calculations in Section~\ref{sec:shift} are proved in full below. The separate files \texttt{ShiftBound.lean} and \texttt{checkshift.py} supplement that calculation. No external dataset is required.
+The \href{https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v5.0}{versioned repository} contains the integer verifier, independent checks, Lean sources and recorded results. Appendix~\ref{app:cert} gives the full certificate and verification procedure. No external dataset is required.
 
 \section{From the self-cost to a trace}\label{sec:polar}
 
@@ -128,6 +155,7 @@ If all observables commute, $q_C$ depends only on the diagonal in a joint eigenb
 
 For the rest of this section let $K=H\otimes\C^s$. The quadratic form on $\Herm_0(K)$ of $C^{[s]}$ is $Z\mapsto q_C(\ptr Z)$ by \eqref{eq:frame}, with $\ptr$ the trace over $\C^s$. We regard $C^{[s]}$ as a self-adjoint operator $\mathcal A$ on matrices. In this convention $G_2(B)$ acts by $X\mapsto B^2X+XB^2-2BXB$. In particular $\mathcal A$ commutes with taking adjoints. Define $\E(X)=\tr(X^*\mathcal A X)$, and use $\|\cdot\|_j$ for the Schatten $j$-norm.
 
+\Needspace{5\baselineskip}
 \begin{proposition}[Canonical self-coupling]\label{can}
 If $C\in\PP_s$ then for every state $\rho$ on $K$,
 \begin{equation}\label{self}
@@ -173,6 +201,7 @@ Define the real linear map $\Pair$ and its trace expression by
 \end{equation}
 where $\B$ is any real orthonormal basis of $\Herm(\C^m)$. The values of $\Pair$ are traceless. The sum is basis independent, since it is the trace of the form $q_C\circ\Pair$. It scales by $|a|^4$ when both maps are multiplied by $a$. We call it the polar gap.
 
+\Needspace{5\baselineskip}
 \begin{theorem}[Variational identity]\label{polar}
 At level $s$ the minimum of the centred cost over pairs of rank at most $k$ is attained at an isospectral pair with a pure optimal coupling. The minimum is unchanged if only one rank is bounded. Under $C\in\PP_s$ its value is
 \begin{equation}\label{polmin}
@@ -218,6 +247,7 @@ For the proof of the upper bound in Theorem~\ref{th:aux}, consider \eqref{jdef}.
 \]
 Each term of this difference has rank at most $s$, and their traces agree. Thus $\PP_s$ tests all the diagonal matrix units in any basis. There are two ways to deal with the off-diagonal units.
 
+\Needspace{5\baselineskip}
 \begin{proposition}\label{neg}
 One has $\PP_{2s}\subseteq\MM_s$. Also, $C\in\PP_s$ suffices for $C\in\MM_s$ whenever the negative index of $q_C$ is at most one. In particular $\PP_{\lfloor d/2\rfloor}\cap\PP_s\subseteq\MM_s$.
 \end{proposition}
@@ -257,11 +287,12 @@ No dilation of the two copies is needed.
 
 First we dispose of the part of the threshold already required by pure states.
 
+\Needspace{5\baselineskip}
 \begin{proposition}\label{mixedlevels}
 If $1\le j\le d-2$ and $p>2$, there is a sum of order-$p$ costs in $\MM_j\setminus\PP_{j+1}$. In particular every step of the mixed hierarchy up to level $d-1$ is strict.
 \end{proposition}
 \begin{proof}
-Use the line from \cite[Theorem 4]{stable}. Put $a=j+1$ and
+We recall the one-dimensional obstruction from \cite{stable}. Put $a=j+1$ and
 $Z=\diag(a,-1,\ldots,-1,0,\ldots,0)$ with $a$ entries $-1$. Give one negative coordinate observable value $-(a-1)$, the others value $1$ and all remaining coordinates value zero. For the resulting order-$p$ cost $C_0$ the signed weights at these three values are $-1/a,-(a-1)/a,1$ on $Z/a$. Hence
 \[
  q_{C_0}(Z/a)=\frac{a-1}{a}\big((a-1)^{p-1}+1-a^{p-1}\big)<0 .
@@ -285,6 +316,7 @@ We have $2a\le d$ and $u+b\le s$. We shall work in two $a$-dimensional subspaces
 \]
 The extra entry $X_{12}$ may be complex. Both inertia counts of $J(X)$ equal $\rank L(X)$, by singular value decomposition.
 
+\Needspace{5\baselineskip}
 \begin{lemma}\label{target2}
 For any $p>2$ and $0<\varepsilon<1/4$ there is a sum $C$ of order-$p$ costs in $\PP_t$ such that
 \begin{equation}\label{target}
@@ -324,82 +356,636 @@ The equal Gram condition gives $\Tr_H D=0$. Contracting with the transpose of $B
 \end{equation}
 In particular, $\rank D\le2$ regardless of $m$. Conversely every nonzero Hermitian $D$ of rank at most two and zero partial trace arises in this way, by using the positive and negative parts and reading the vectors as matrices.
 
-\subsection*{Two copies of a matrix space}
+\subsection*{Two orthogonal ranges}
 
-Let $r\ge2$, $d\ge 2r$, $p>2$ and $1\le t\le r$. The isometry
-\[
-                J(X)=\diag(X,-X,0)/\sqrt2
-\]
-embeds $\Herm(\C^r)$ into $\cV$. For $Z=J(X)+E$, $E\perp\operatorname{ran} J$, we construct a cost satisfying
-\begin{equation}\label{blockq}
-      q_{C_t}(Z)\ge t(\tr X)^2-\hn X^2+(r+1)\hn E^2,
-      \qquad\text{with equality for }E=0 .
+Fix $d\ge2r$, $r\ge2$. Compress a Hermitian matrix to $(\C^2\otimes\C^r)\subseteq H$ and write the compression as
+$Y=\left(\begin{smallmatrix}P&B\\B^*&R\end{smallmatrix}\right)$. Start with the real form
+\begin{equation}\label{eq:q0}
+ q_0(Y)=\frac{1}{2r}\left\{\tr(PR)+\hn B^2+
+                   \frac t2\big((\tr P)^2+(\tr R)^2\big)\right\}.
 \end{equation}
-To do so, use the normalized real and imaginary off-diagonal units and all the diagonal differences $(e_ie_i^*-e_je_j^*)/\sqrt2$, $i<j$. Assign weight $1$ to each off-diagonal unit and $2/r$ to each diagonal difference. All these matrices $F$ have the form $(xx^*-yy^*)/\sqrt2$ for orthogonal unit vectors. Their weights $\omega_F$ satisfy
-\begin{equation}\label{framediag}
- \sum_F\omega_F\big(\tr(FX)\big)^2=\hn X^2-(\tr X)^2/r,\qquad
- \sum_F\omega_F=r^2-1 .
-\end{equation}
-The diagonal identity follows from
-$\sum_{i<j}(z_i-z_j)^2=r\sum_i z_i^2-(\sum_i z_i)^2$.
+We will add one positive term and determine the norm of the resulting cost. In particular the ambient dimension can exceed $2r$ without changing the constant.
 
-Take the exchanges in \eqref{swap} between the two copies, with weights $\omega_F/(b_p-1)$. Because of the factor $1/\sqrt2$ in $J$, their sum on $J(X)$ is $(\tr X)^2/r-\hn X^2$ by \eqref{framediag}. Average with the cost obtained by interchanging the two copies. Both costs have the same restriction to $\operatorname{ran}J$. For a traceless $E\perp\operatorname{ran}J$, its two diagonal $r$-blocks are equal. Hence the functional $\tr(A^2E)$ is invariant under this interchange while $\tr(A^2J(X))$ changes sign. Also $\tr(AJ(X))=0$. Thus all cross terms cancel. By $\hn{A^2}^2=2$, the resulting form on $E$ is at least $-2(r^2-1)\hn E^2$. Add $(t-1/r)G_2(J(I_r))$ and the positive quadratic form $(r+1+2(r^2-1))\hn E^2$. Exponent transfer now gives \eqref{blockq} at the prescribed order.
-
-\subsection*{Why the lower bound is attained}
-
-Use \eqref{blockD} with $m=k$ and $\tr(G^2)=1$. Apply the same isometry $J$ to the first tensor factor, using $J_m$ for this extension. Write
+Compress $D$ in \eqref{blockD} to these two blocks, keeping the column factor $\C^m$. If the components of the two vectors after compression are $(a,b')$ and $(c,d')$, the blocks are
 \[
-        D=J_m(X)+E,\qquad X=(D_{11}-D_{22})/\sqrt2,
+ P=aa^*-cc^*,\quad R=b'b'^*-d'd'^*,\quad B=ab'^*-cd'^* .
 \]
-where the two diagonal blocks have size $rm$ and $X$ acts on $\C^r\otimes\C^m$. By applying \eqref{blockq} coefficient by coefficient we obtain
-\begin{equation}\label{tensor}
- \pol_{C_t}(V,W)
- \ge t\hn{\Tr_{\C^r} X}^{\,2}-\hn X^2+(r+1)\hn E^2 .
+Their traces need not sum to zero. The identity that controls the loss is
+\begin{align}
+ \hn B^2+\tr(PR)-\tr P\,\tr R
+  &=\|a\wedge d'-c\wedge b'\|^2
+          +|a^*b'-c^*d'|^2 . \label{eq:wedge}
+\end{align}
+Indeed the inner product of two exterior products is the determinant of their matrix of pairings. The mixed term from the second square cancels one of the two terms from that determinant. In the remaining norm products one uses
+\[
+ \|a\|^2\|b'\|^2+\|c\|^2\|d'\|^2
+       -(\|a\|^2-\|c\|^2)(\|b'\|^2-\|d'\|^2)
+ =\|a\|^2\|d'\|^2+\|c\|^2\|b'\|^2.
+\]
+
+Let $x=\tr P$, $y=\tr R$ and $l=\min(m,r)$. The partial trace $\Tr_{\C^r}P$ is the difference of two positive matrices of ranks at most $l$. Both its positive and its negative part therefore have rank at most $l$. The part with the larger trace has trace at least $|x|$, so
+\[
+       \hn{\Tr_{\C^r}P}^2\ge x^2/l,\qquad
+       \hn{\Tr_{\C^r}R}^2\ge y^2/l .
+\]
+Also $|x|,|y|\le\sqrt l$. For example $\|a\|^2$ is the trace of the compression of $VV^*$ to the first physical block. This compression has rank at most $l$ and Hilbert--Schmidt norm at most one, since $\tr G^2=1$. The same bound holds for $\|c\|^2$. The difference obeys the bound as well. Applying \eqref{eq:wedge} gives
+\begin{equation}\label{eq:short}
+   2r\,q_0^{(m)}(D)\ge xy+\frac{t}{2l}(x^2+y^2)
+       =\frac{(x+y)^2}{2}+\frac{t-l}{2l}(x^2+y^2)\ge -(l-t)_+ .
+\end{equation}
+The use of two separate trace squares in \eqref{eq:q0} preserves the estimate when the physical space has extra dimensions. For $l>t$ use the inclusions of the first $l$ coordinates into the two copies, each scaled by $l^{-1/4}$, and pad with zero columns. Then $x=-y=\sqrt l$, the exterior product vanishes, and both partial-trace inequalities are equalities. For $l\le t$ use equal maps.
+
+\subsection*{Realization and exact normalization}
+
+Use the Hermitian orthonormal basis
+\[
+    E_{aj}=\sigma_a\otimes F_j/\sqrt2,\qquad
+    \sigma_a\in\left\{I_2,\begin{pmatrix}0&1\\1&0\end{pmatrix},
+       \begin{pmatrix}0&-i\\i&0\end{pmatrix},
+       \begin{pmatrix}1&0\\0&-1\end{pmatrix}\right\}
+\]
+on the two blocks. Index the four matrices by $0,X,Y,Z$. Here $(F_j)$ is a Hermitian orthonormal basis of size $r^2$, with $F_0=I_r/\sqrt r$. Subscript $1$ on a sector denotes all $j\ne0$. Outside the two blocks all these matrices are zero. Put
+\[
+        \alpha=\frac1{4r},\qquad b=2^{p-2},\qquad \delta=\frac{\alpha}{b-1}.
+\]
+The form in \eqref{eq:q0} is diagonal in these coordinates. Its coefficients are $\alpha$ except on $Z1$, where the coefficient is $-\alpha$, and on $00,Z0$, where the coefficients are $\alpha(1+rt),\alpha(rt-1)$, respectively. This follows by taking the sum and difference of the two diagonal blocks. Add $\delta$ times the squared norm on each of $X1,Y1$. The addition is zero on the examples attaining \eqref{eq:short}, since there $B=0$.
+
+We realize the enlarged form on traceless matrices at the prescribed exponent. Take a uniformly distributed ordered orthonormal pair $(u,v)$ in $\C^r$ and let $A$ exchange $(u,0)$ with $(0,v)$, with conjugate phases chosen uniformly, vanishing on their orthogonal complement. The first square in \eqref{third} is supported on $X1,Y1$. The average of this square has coefficient $1/(r^2-1)$ on both sectors. Indeed its trace as a form is $\tr A^2=2$, quarter-turns of the phase equate the two sector coefficients, interchanging the pair and conjugating the phase reverses just the $Y$ coordinate and kills cross terms, and conjugation is irreducible on traceless Hermitian matrices. For the latter fact, diagonalize a nonscalar element of an invariant subspace and subtract a permutation of it. The conjugates of the resulting diagonal difference span the space.
+
+The projection of $A^2$ on $Z1$ has coordinate matrix $(uu^*-vv^*)/\sqrt2$ of squared norm one. Its average square thus has coefficient $1/(r^2-1)$ there. There is no $Z0$ component. Interchanging $u,v$ eliminates the cross terms with the sum of the diagonal blocks. Consequently the average of $G_p(A)$ with weight $\alpha(r^2-1)/(b-1)$ supplies exactly $-\alpha$ on $Z1$ and $\alpha+\delta$ on $X1,Y1$. Elsewhere it contributes a nonpositive form. The remaining form is positive semidefinite, so it can be supplied by positive squares and exponent transfer. The orbit is compact, hence its average is a finite convex combination by Carathéodory's theorem.
+
+For the norm calculation use the signed quadratic representation in the basis $E_{aj}$. It gives the same operator by the inverse map of Section~\ref{sec:polar}. For $q_0$ the corresponding operator on a matrix $D_0$ of size $2r$ is
+\[
+ 2\alpha\left[rD_0+\tfrac t2(D_0-ZD_0 Z)
+       -\left((\tr D_0)I_2-\sigma_Z(\Tr_{\C^r} D_0)\sigma_Z\right)
+          \otimes I_r\right],\qquad Z=\sigma_Z\otimes I_r .
+\]
+Indeed $\sum_j F_j B F_j=(\tr B)I_r$ by completeness. The sum of the squares of the $E_{aj}$ with their signed coefficients is $\alpha(r+t)I_{2r}$. Thus on rectangles between these blocks and the unused space the operator acts by $\alpha(r+t)$, and on the unused square it is zero. On the $2r$ square, direct substitution gives eigenvalues $0,1$ on the identity and $Z$, $1/2$ on the traceless diagonal blocks and $t/(2r),(r+t)/(2r)$ on the scalar and traceless off-diagonal blocks. In particular the norm is one.
+
+The extra squares satisfy $\sum_{a=X,Y;\,j\ne0}E_{aj}^2=(r-1/r)I_{2r}$ on the two copies. The inequality
+$\hn{ED_0-D_0E}^2\le2\hn{ED_0}^2+2\hn{D_0E}^2$
+also holds on the entire space. Equality holds for $D_0=Z$ extended by zero, since each extra generator anticommutes with it. The norm after addition is therefore
+\[
+       1+4\delta(r-1/r)=\frac{b-r^{-2}}{b-1}.
+\]
+Divide by this norm in \eqref{eq:short} and use Theorem~\ref{polar} to obtain \eqref{profile}.
+
+\section{The error from omitting high ranks}\label{sec:delete}
+
+Fix $\|C\|_{\op}\le1$, $C\in\TT_k$, and write $L_j=-m_j(C)$. These numbers increase weakly from zero to at most one. We first show that
+\begin{equation}\label{eq:full}
+                 L_d=L_{d-1}.
+\end{equation}
+If the minimizing pair of maps $V,W$ in \eqref{polmin} has full rank, then $VW^{-1}$ is unitary. Choose a unit $x$ with $Vx=\lambda Wx$, $|\lambda|=1$. Use a basis starting at $x$ in \eqref{jdef}. The term for $xx^*$ vanishes. For $y\perp x$, the image of $xy^*+yx^*$ is
+\[
+           Wx\,(\bar\lambda Vy-Wy)^*+(\bar\lambda Vy-Wy)(Wx)^* .
+\]
+It is traceless of rank at most two, and replacing $y$ by $iy$ covers the imaginary part. Thus all terms involving $x$ are nonnegative by $\PP_1$. The remaining gap is bounded below by $-L_{d-1}$ times the squared Hilbert--Schmidt norm of the compressed $G$, which is at most one. This proves \eqref{eq:full}. Theorem~\ref{th:aux} already covers the dimensions two and three.
+
+\subsection*{Removal of one direction}
+
+Suppose $k<j<d$ and $L_j>L_{j-1}$. Write a minimizing pair as $UP^{1/2},VP^{1/2}$ with $U,V:\C^j\to H$ isometries, $P\succ0$, $\tr P^2=1$. Strict increase forces full column rank. The signed expansion in \eqref{eq:frame} gives a quadratic function of the common Gram matrix,
+\[
+ F(B)=\sum_l\epsilon_l\tr(BD_lBD_l),\qquad
+ D_l=U^*B_l U-V^*B_l V .
+\]
+For positive $B$ this is exactly \eqref{polid}. The quadratic function $F(B)+L_j\tr B^2$ is nonnegative in a neighborhood of $P$ and vanishes at $P$. Its derivative there is zero.
+
+For a unit vector $x$ put $D=xx^*$, $a=1/(x^*P^{-1}x)$, $u=x^*Px$ and $v=x^*P^2x$. We have $0<a\le u\le\sqrt v$ by Cauchy--Schwarz. Conjugating by $P^{-1/2}$ shows that $P-aD$ is positive of rank $j-1$. Hence
+\begin{align*}
+ -L_{j-1}(1-2au+a^2)&\le F(P-aD)=-L_j+2L_j au+a^2 F(D),\\
+ (L_j-L_{j-1})(1-2v)&\le v\big(F(D)+L_{j-1}\big).
+\end{align*}
+For the second line use $F(D)\ge0$ by $\TT_1$. If $Z=P_{Ux}-P_{Vx}$, the nonzero eigenvalues in the distinct case are $\pm\sqrt{1-|\langle Ux,Vx\rangle|^2}$. Applying $0\le C\le I$ to the negative part of $Z\otimes\bar Z$ gives
+\begin{equation}\label{eq:delete}
+ 0\le F(D)=q_C(Z)\le1-|\langle Ux,Vx\rangle|^2 .
+\end{equation}
+Taking a least eigenvector of $P$ gives $v\le1/j$. Thus for $j>2$,
+\[
+             \frac{1+L_j}{j-1}\le \frac{1+L_{j-1}}{j-2}.
+\]
+The inequality also holds at a step with no increase. Iteration gives $L_R\le(R-k)/(k-1)$ when $k>1$.
+
+\subsection*{Spectral arcs and the cubic bound}
+
+Extend $Ux\mapsto Vx$ to a unitary on $H$. If $Ux$ is supported on an arc of eigenphases of length $\delta$, the last expression in \eqref{eq:delete} is at most $\delta^2/4$. Indeed it is the variance of the unit complex eigenvalues with weights from $Ux$. The mean squared distance to the midpoint of the arc bounds that variance.
+
+First take $j=d-1$ and $k=d-2$. Order the eigenphases around the circle, counting multiplicities, and take the $d$ consecutive pairs, including the closing pair. Each two-dimensional coordinate plane meets the range of $U$. Choose a unit vector $Ux_i$ in each intersection. The corresponding arc lengths and weights satisfy
+\[
+   \sum_i\delta_i=2\pi,\qquad \sum_i v_i\le2,\qquad v_i=x_i^*P^2x_i .
+\]
+The second inequality follows because the projections onto the planes add to $2I$. Suppose $d\ge9$. Put
+\[
+  u_i=dv_i/2,\qquad w_i=d\delta_i/(2\pi),\qquad A=1-4/d .
+\]
+Both lists have mean at most one. Choose an index for which $u+2Aw\le 1+2A$, dropping subscripts. Then $u\le 1+2A<4A$ and
+\[
+  4A\bigl(1-(1-A)u-Auw^2\bigr)
+  \ge 4A(1-(1-A)u)-u(1+2A-u)^2
+  =(u-1)^2(4A-u)\ge0.
+\]
+Also $1-(1-A)u\ge A(2A-1)>0$. At this index the deletion estimate gives
+\[
+    L_{d-1}\bigl(1-(1-A)u\bigr)\le 2\pi^2 u w^2/d^3 .
+\]
+This proves \eqref{eq:last} after division. If the minimum is zero no deletion is required.
+
+For the general bound put $n=R-k$. The preceding telescoping estimate and $L_R\le1$ imply $L_R\le4n/R$. Indeed use the unit bound if $k\le R/2$ or $k=1$ and otherwise use $k-1\ge R/4$. Thus the rank bound of \eqref{acc} holds if $k\le d/2$. If $16n\ge d$, it follows from $L_R\le1$ since $d-k\ge n$ and $R\le d$.
+
+We are left with $k>d/2$ and $16n<d$. For $k<j\le R$ set $h=d-j$. Take all $d$ cyclic windows of $2h$ consecutive eigenvectors. Each window meets the range of $U$ in dimension at least $h$, so we can choose a unit $Ux_i$ in that intersection with
+\[
+  v_i\le\frac1h\tr(\Pi_i UP^2U^*),
+\]
+where $\Pi_i$ projects onto the window. Use the least Rayleigh quotient on the intersection. Each eigenvector occurs $2h$ times, giving $\sum_i v_i\le2$. Also $\sum_i\delta_i\le4\pi h$, counting how often each gap occurs. Some index has both $v_i\le4/d$ and $\delta_i\le8\pi h/d$, by choosing one where $v_i/2+\delta_i/(4\pi h)$ is at most its mean. The deletion estimate now gives
+\[
+       L_j-L_{j-1}
+       \le \frac{8}{d}\left(L_R+16\pi^2\frac{(d-k)^2}{d^2}\right).
+\]
+Sum the $n$ inequalities. The coefficient of $L_R$ on the right is at most $1/2$, so
+$L_R\le256\pi^2(n/d)((d-k)/d)^2$. This proves the asserted bound.
+
+\subsection*{Approximation near the quadratic exponent}
+
+A single comparison handles an arbitrary number of observables. Suppose $2<p\le3$. Set $f_p(t)=\operatorname{sgn}(t)|t|^{p/2}$. Then
+\[
+ \left||x-y|^p-(f_p(x)-f_p(y))^2\right|
+       \le10(p-2)(|x|^p+|y|^p).
+\]
+To check this, normalize $\max(|x|,|y|)=1$ and differentiate in the exponent between $2$ and $p$. The derivative of the first term is bounded by $8$, using $s^a|\log s|\le1$ for $0<s\le1$, $a\ge2$, and $s\le2$ elsewhere. For the second term only the smaller absolute value can contribute to the derivative of $f_a(x)-f_a(y)$, giving a bound of $2$ after squaring. The difference is zero at exponent two. Homogeneity gives the stated inequality, including the zero case by continuity.
+
+For each generator $G_p(A)$ absorb its weight into $A$. Average the comparison over a reference eigenvalue $z$ of $A$, uniform with multiplicity, using $x=\lambda_i-z$, $y=\lambda_j-z$. The squared term gives a positive average of quadratic costs $G_2(f_p(A-zI))$. On summing the errors we obtain a quadratic cost $C'$ with
+\[
+ -10(p-2)D\preceq C-C'\preceq10(p-2)D,\qquad
+ D=K\otimes I+I\otimes\bar K,\quad K=d^{-1}\Tr_{\bar H} C.
+\]
+Here $0\le K\le I$, even if the observables have different eigenbases. Every coupling has trace one, so $\|C-C'\|_{\op}\le20(p-2)$ changes a centred value by at most $40(p-2)$. For $C'$ every term in the polar formula is a nonnegative square. This proves the remaining upper bound in Theorem~\ref{th:accuracy}.
+
+\section{A rigid equality case in dimension four}\label{fourth}
+
+The next three sections prove the lower bound in Theorem~\ref{th:accuracy}. We begin with a linear embedding of matrices of size three into matrices of size four. For a particular quadratic form the rank-two constraint on the output will force a zero of its coefficient sum to have three independent input vectors. Appendix~\ref{app:cert} gives the integer certificate.
+
+\subsection*{One shift and the diagonal of a polynomial kernel}
+
+Number coordinates from zero. View $\C^3$ and $\C^4$ as coefficient spaces of polynomials of degrees at most two and three. Let $U_0,U_1:\C^3\to\C^4$ multiply a polynomial by $1,x$, respectively. Fix an invertible real Vandermonde matrix $T$ with rows $(1,t,t^2,t^3)$ at four distinct real points. The matrix $T^*T$ has constant entries on each anti-diagonal. Thus $U_0^*T^*TU_1=U_1^*T^*TU_0$, so
+\[
+ V_\pm=T(U_0\pm i U_1)/\sqrt2
+ \qquad\text{have equal Gram matrices}.
+\]
+Define $J(B)=V_+ B V_+^*-V_- B V_-^*$, with range $\cL$ on $\Herm(\C^3)$. Write $B(x,y)=\sum_{j,k}B_{jk}x^j y^k$ for the polynomial kernel of a matrix, also when its entries are blocks. Undoing the congruence by $T$ turns $J$ into multiplication by $i(x-y)$. This proves injectivity.
+
+Suppose $D=J_m(X)\ne0$ has rank at most two, with $J_m=J\otimes\Id_m$ acting on the first tensor factor. Since $\Tr_H D=0$, it has one eigenvalue of each sign. After undoing the congruence we have
+\begin{equation}\label{keridentity}
+ i(x-y)X(x,y)=p_1(x)p_1(y)^*-p_2(x)p_2(y)^*
+\end{equation}
+for vector polynomials of degree at most three. In polynomial identities the star acts on the coefficients only. At each real $x=y$ the two vectors have the same outer product. Consequently all their two-row minors vanish identically, and $p_2$ is a scalar rational multiple of $p_1$.
+
+Write this ratio as $b/a$ in lowest terms. Polynomial divisibility gives $p_1=a h$ and $p_2=b h$ with a common vector polynomial $h$. The identity $a\bar a=b\bar b$ and coprimality force $b$ to be $\bar a$ times a constant of modulus one. Indeed $a$ divides $\bar b$, and the degrees are equal. Hence, for $\ell=\deg a$,
+\begin{equation}\label{gh}
+ X(x,y)=g(x,y)h(x)h(y)^*,\qquad
+ g(x,y)=\frac{a(x)\bar a(y)-\bar a(x)a(y)}{i(x-y)} .
+\end{equation}
+The coefficient matrix of $g$ is real symmetric of size $\ell$, and $h$ has degree at most $3-\ell$. A constant ratio would give $D=0$, so $\ell=1,2,3$ exhaust the cases. This restriction on the common factor is the reason a finite certificate is feasible.
+
+\subsection*{A form that distinguishes the three cases}
+
+For $a>b$ set $R_{ab}=E_{ab}+E_{ba}$ and $I_{ab}=i(E_{ab}-E_{ba})$. Use the following real basis $(A_j)_{j=0}^8$ of $\Herm(\C^3)$.
+\[
+  E_{00},\ E_{11},\ R_{10},\ I_{10},\ E_{22},\ R_{20},\ I_{20},\ R_{21},\ I_{21}.
+\]
+For a real symmetric matrix $M$ of size nine let
+\[
+ \tau(S)_j=\tr(A_j S),\qquad
+ q_M(B)=\sum_{a,b=0}^8 M_{ab}\tr(A_a B A_b B).
+\]
+For this paragraph the coefficient sum $q_M^{(m)}$ is defined as in Section~\ref{sec:rank}, on all Hermitian blocks without a trace restriction. Orthogonality of the coefficient basis gives
+\begin{equation}\label{exchange}
+ q_M^{(m)}(X)=\sum_{a,b}M_{ab}\tr\big((A_a\otimes I_m)X(A_b\otimes I_m)X\big).
 \end{equation}
 
-A rank bound alone would allow a first-order error when one replaces $X$ by its leading eigenvector term. A trace-norm estimate makes that error quadratic in $\hn E$. Indeed, dropping off-diagonal blocks contracts the trace norm, as one sees by averaging conjugations by diagonal signs on the blocks. Hence
-\[
- \tn X\le(\tn{D_{11}}+\tn{D_{22}})/\sqrt2
- \le\tn D/\sqrt2\le\hn D .
-\]
-Write $X=aee^*+R$ with $e$ a unit eigenvector for a largest eigenvalue in modulus. Comparing squares in the last inequality, and using $\hn D^2=a^2+\hn R^2+\hn E^2$, gives
-\begin{equation}\label{tracegain}
-  2|a|\tn R\le\hn E^2,\qquad
-  \hn R^2\le |a|\tn R\le\tfrac12\hn E^2 .
+\Needspace{5\baselineskip}
+\begin{lemma}[Integer certificate]\label{lemma:certificate}
+There is an $M\succeq0$ with the following three properties.
+\begin{enumerate}
+\item Its kernel is the line $\R\tau(P)$ for some $P\succ0$.
+\item $q_M$ is positive definite on the real symmetric matrices of size three.
+\item Let $L_0,L_1:\C^2\to\C^3$ multiply polynomials by $1,x$, respectively. For every nonzero $S\succeq0$ of size two put
+$(K_a)_{ij}=\tr(L_i^*A_a L_j S)$ for $0\le i,j\le1$. Then
+\begin{equation}\label{gcond}
+       \sum_{a,b}M_{ab}\tr(g K_a g K_b)>0
+       \qquad (0\ne g=g^{\mathsf T}\in\R^{2\times2}).
 \end{equation}
-Put $l=\min(m,r)$. The reduced matrix $P=\Tr_{\C^r}(ee^*)$ has trace one and rank at most $l$, so $\hn P^2\ge1/l$. The cross term in the partial trace satisfies
-$|\tr((I_r\otimes P)R)|\le\tn R$ since $\|P\|_\infty\le1$. Therefore
-\begin{equation}\label{partial}
-             \hn{\Tr_{\C^r}X}^{\,2}\ge a^2/l-\hn E^2 .
+\end{enumerate}
+\end{lemma}
+The table and proof are in Appendix~\ref{app:cert}. We explain how these tests control the three factorizations.
+
+If $\ell=1$ in \eqref{gh}, $X$ is a real multiple of $zz^*$ for a coefficient vector $z\in\C^3\otimes\C^m$. At $zz^*$ the right side of \eqref{exchange} is $\tau(S)^{\mathsf T}M\tau(S)$ for $S=\Tr_{\C^m}(zz^*)$. This is nonnegative for all $m$, with equality precisely when $S$ is a positive multiple of $P$ for $z\ne0$. Equality requires $m\ge3$. If $\ell=3$, $h$ is constant, so $X=g\otimes hh^*$ and the answer is $q_M(g)\|h\|^4>0$.
+
+If $\ell=2$, let $z\in\C^2\otimes\C^m$ be the coefficient vector of $h$ and form the matrix $Z$ with columns $(L_i\otimes I_m)z$, $i=0,1$. Then $X=ZgZ^*$ and $Z^*(A_a\otimes I_m)Z=K_a$ for $S=\Tr_{\C^m}(zz^*)$. Cyclicity in \eqref{exchange} gives \eqref{gcond}. We have proved the following stronger conclusion, which we use in the next section. For any $m$ and $X\ne0$ satisfying $\rank J_m(X)\le2$,
+\begin{equation}\label{eq:seed}
+ q_M^{(m)}(X)\ge0,\qquad
+ q_M^{(m)}(X)=0\ \Longrightarrow\
+ X=\pm zz^*,\quad \Tr_{\C^m}(zz^*)=\lambda P,\quad\lambda>0.
 \end{equation}
-Writing $t'=\min(t,l)$ and replacing $t$ by $t'$ in the nonnegative first term on the right of \eqref{tensor}, we conclude
-\begin{equation}\label{almost}
- \pol_{C_t}(V,W)\ge -(1-t'/l)a^2+(r+\tfrac12-t')\hn E^2.
+In particular there is strict positivity for $m=2$. Choosing the coefficient vectors with partial trace $P$ shows equality is attained in three columns. The statement about rank is invariant under the fixed output congruence by $T$. In what follows we use the polynomial version before this congruence.
+
+\section{Separation with a trace constraint}\label{sec:extend}
+
+A gap of size $r^{-M}$ at the last rank in dimension $r+1$ would still shrink to zero if we simply chose $r$ equal to a fixed fraction of $d$. To keep $r$ small we will repeat the example $N$ times. A rank-two matrix on a tensor product need not have rank two after tracing out the repetitions. We therefore keep the extra factor, test in arbitrary auxiliary dimension and pay for the trace by a separate scalar coordinate. The difference between $1/(r-1)$ and $1/r$ in the next lemma is what allows the rank threshold to grow by a factor of $N$.
+
+\subsection*{The polynomial spaces}
+
+Write $H_a$ for the binary forms of degree $a$, with the $L^2$ norm on $x=e(\theta)=(\cos\theta,\sin\theta)$ using $d\theta/\pi$ on $[0,\pi]$. The monomials $(x_1+ix_2)^j(x_1-ix_2)^{a-j}$ restrict to an orthonormal basis of exponentials. Real orthonormal bases will be used to take entrywise real parts. On $H_{r-1}\to H_r$ let $V_\pm$ multiply by $(x_1\pm ix_2)/\sqrt2$. Thus $V_\pm^*V_\pm=I/2$. For a matrix $X$ on $H_{r-1}$ let
+\[
+ J(X)=V_+ XV_+^*-V_- XV_-^*,\qquad
+ J(X)(x,y)=i(x_2y_1-x_1y_2)X(x,y).
+\]
+In a basis of forms $f_i$ the kernel of a coefficient array is $\sum f_i(x)X_{ij}\overline{f_j(y)}$ for real $x,y$. Changes from coefficient arrays to operators are congruences. In Fourier coordinates $J$ takes half a difference of two shifts. Summing entries on each diagonal inverts this difference, so $\|J^{-1}\|_{\op}$ in induced Hilbert--Schmidt norm is at most $2(r+1)$ on the range, also with matrix entries. Write $\cL=J(\Herm(H_{r-1}))$. Its elements are traceless and its real and purely imaginary parts belong to $\cL$ separately.
+
+Let $r\ge3$, $l=r-3$. For $l>0$ choose the form $F$ restricting to $\sin(l\theta)$ and the nodes $n_i=e(i\pi/l)$, $0\le i<l$. For $l=0$ set $F=1$ and use no nodes. Use as a basis of $H_{r-1}$
+\[
+  F x_1^2,\quad F x_1x_2,\quad F x_2^2,\quad L_0,\ldots,L_{l-1},
+\]
+where $L_i(n_j)=\delta_{ij}$. In $H_r$ use $F$ times the four cubic monomials and an analogous set of cardinal forms. One choice of cardinal forms at degree $a$ is the real part of
+\[
+     l^{-1}\sum_{k=0}^{l-1}\exp\big(i(2k-a)(\theta-i_0\pi/l)\big)
+\]
+for node index $i_0$. The geometric sum gives the interpolation identities. In both bases the first coordinates are called old and the others node coordinates. Denote the input basis map by $B$.
+
+We will say that a bound is polynomial if it is at most $C r^a$ for absolute constants. Both basis maps and their inverses have polynomial norm. Indeed evaluation costs at most $\sqrt{r+1}$ by the Fourier basis. Subtract the cardinal interpolant to leave a form vanishing at all the nodes, hence divisible by $F$. Multiplication by $F$ in Fourier coefficients is a difference of shifts separated by $l$ places, up to a constant factor. Its inverse on its range costs at most $2(r+1)$ by summation. Evaluation of Taylor coefficients of orders zero through two at $n_i+t e'(i\pi/l)$ costs polynomial norm as well, by differentiating the Fourier monomials.
+
+\subsection*{Choice of the target}
+
+Take the matrix $P$ of Lemma~\ref{lemma:certificate} and $U=P^{1/2}$. Regard its rows $u_0,u_1,u_2$ as coefficient vectors in the first three coordinates of $\C^r$, written as columns when taking outer products. In particular the matrix of partial traces of their outer products is $UU^*=P$. For each node, differentiation of the three old forms in the preceding local parameter gives a real row $b_i^0$, equal to $l(-1)^i$ times evaluation on the quadratic monomials. Set $b_i=b_i^0/\|b_i^0 U\|$. Choose a row $a_i$ such that $a_i U$ is a unit vector perpendicular to $b_i U$. The rows $a_i,b_i$ have bounded norm since $U$ is fixed and invertible. With $A$ the matrix of rows $a_i$ set
+\[
+   S=\begin{pmatrix}U&0\\ AU&I_l\end{pmatrix},\qquad
+   E_\varepsilon=\diag(I_3,\varepsilon I_l),\qquad
+   T=\sqrt r\,B E_\varepsilon S .
+\]
+Both $S$ and $S^{-1}$ have polynomial norm. For $0<\varepsilon\le1$ define
+\[
+ K(Y)=J(TYT^*),\quad
+ \Omega=r^{-1/2}\sum_{a=1}^r e_a\otimes e_a,\quad Z_*=\Omega\Omega^* .
+\]
+As before $K_m$ acts on the first factor and leaves the $m$-dimensional factor alone. In the input basis the coefficient vectors of $(T\otimes I_r)\Omega$ are the rows of $E_\varepsilon S$. Rescaling each node by $\varepsilon^{-1}$ restores the rows of $S$. The added vector at a node has squared norm two, inner product one with the old combination $a_i U$ and inner product zero with the derivative direction $b_i U$. We will need all three numbers.
+
+\subsection*{The moment cone}
+
+For $Y=\sum_\nu Y_\nu\otimes A_\nu$ in $\Herm(\C^r\otimes\C^m)$, using a real orthonormal basis of Hermitian $A_\nu$, put
+\[
+          \Gamma(Y)=\sum_\nu Y_\nu\otimes_{\R}Y_\nu .
+\]
+Its trace as a symmetric matrix in Hilbert--Schmidt coordinates is $\hn Y^2$, and pairing with a quadratic form $Q$ gives $Q^{(m)}(Y)$. In block coordinates the same data give
+\begin{equation}\label{momlist}
+    \tr(Y_{ab}Y_{cd})=\sum_\nu (Y_\nu)_{ab}(Y_\nu)_{cd}.
+\end{equation}
+This follows by orthonormality. In particular we can recover squared norms by taking $(c,d)=(b,a)$. A common congruence on the first factor acts linearly on the moments.
+
+Take $s=r-1$. For fixed $\varepsilon$ and $\tau>0$ let $\mathcal K$ be the cone generated by the following elements of the real symmetric moment space times $\R$.
+\begin{enumerate}
+\item $(\Gamma(Y),(\tr Y)^2/s)$ for $\hn Y=1$, $1\le m\le 2(r+1)$ and $K_m(Y)$ at Hilbert--Schmidt distance at most $\tau$ from the Hermitian matrices of rank at most two.
+\item $(\Gamma(Y),0)$ for $\hn Y=1$, $m=1$ and $TYT^*$ real in a real basis.
+\item $(0,1)$.
+\end{enumerate}
+Trace of the first coordinate plus the last coordinate is at least one on this compact generating set. Its convex hull is compact and separated from zero. Thus the cone is closed. By the conic form of Carathéodory's theorem each of its points uses $O(r^4)$ generators. Distances are Euclidean, using Hilbert--Schmidt coordinates on the real symmetric matrices.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Polynomial separation]\label{lem:sep}
+There is an absolute integer $n\ge1$ such that, simultaneously for every $r\ge3$, the choices $\varepsilon=r^{-n}$ and $\tau=\varepsilon^8$ give
+\[
+   \operatorname{dist}\big((\Gamma(Z_*),1/r),\mathcal K\big)\ \ge\ r^{-n}.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. For each $n\to\infty$ take a violating $r=r_n\ge3$. Call an error negligible if it is $o(r^{-a})$ along this sequence for every fixed $a>0$. This means convergence to zero for bounded $r$. We write $\simeq$ for equality up to such an error, using Hilbert--Schmidt norm for arrays. Sums of polynomially many uniformly negligible terms are negligible, as are positive fixed powers of negligible absolute errors. In particular $\varepsilon$ is negligible.
+
+Absorb nonnegative weights into the arrays by their square roots. The trace identity bounds the sum of their squared norms by $1+o(1)$, since the trace functional has norm $r$ on moments. Denoting the indices of the first type by $I$, we obtain
+\begin{equation}\label{eq:close}
+    \sum_j\Gamma(Y_j)\simeq\Gamma(Z_*),\qquad
+    \frac1s\sum_{j\in I}(\tr Y_j)^2\le \frac1r+\varepsilon .
+\end{equation}
+For $j\in I$ the rank distance in the first test is now at most $2\tau$. Apply the following common congruence to all arrays including the target, with identity on the second factor understood,
+\[
+        \widetilde X_j=rS Y_j S^*,\qquad
+        X_j=E_\varepsilon\widetilde X_j E_\varepsilon .
+\]
+The moments of $\widetilde X_j$ still add up to those of $\widetilde X_*$ up to negligible errors, since $S$ has polynomial norm. In these coordinates $K_m(Y_j)$ has kernel $i(x_2y_1-x_1y_2)X_j(x,y)$, with the input basis used for $X_j$. In particular the rank error before rescaling is $O(\tau)$ times a polynomial even in the output coefficient basis. No inverse power of $\varepsilon$ has entered the comparison of moments.
+
+\subsection*{Restriction to the three old coordinates}
+
+Write $D_j$ for the old $3$-by-$3$ block array of $\widetilde X_j$. The old output corner of the kernel is $i(x-y)D_j(x,y)$ in affine coordinates after removing $F$ in each variable, up to a negligible error. Indeed the other terms contain a factor $\varepsilon$ and changing bases has polynomial cost. For a first-type generator that corner is therefore negligibly close to rank at most two. For a second-type generator $D_j$ is real symmetric.
+
+Here we need a uniform version of \eqref{eq:seed}. First compress the auxiliary space in the old corner to dimension at most eight. A rank-two Hermitian approximant has range spanned by at most two vectors with four auxiliary components each. Compressing to the span of those components changes the corner negligibly, and the fixed linear inverse of multiplication by $i(x-y)$ changes the input negligibly as well. Write $P_0$ for the auxiliary projection and $D'$ for the compressed input. The difference of the old output and its compression has norm at most twice the approximation error. It is the output of $D_j-D'$ for the fixed old map tensored with the identity. We identify the compression with its zero extension here.
+
+In each of the resulting fixed sizes scale to the unit ball by a polynomial bound. On a compact semialgebraic set the distance to the zero set of polynomial equations is bounded by a constant times a positive power of the sum of squared residuals, by the Łojasiewicz inequality \cite[(1.1)]{loja}. Apply this first to the real and imaginary parts of the order-three minors of the old output. After undoing the scaling, each $D_j$ of the first type is negligibly close to an exact rank-constrained input. Hence its $q_M^{(m)}$ is bounded below by a negative negligible error. The second type has nonnegative value by the real part of Lemma~\ref{lemma:certificate}.
+
+The sum of these form values is negligible by the old moments, since the old target has partial trace $P$ and value zero. Thus each value is negligible. Apply the same fixed-size estimate with $q_M^{(m)}=0$ added to the minor equations. By \eqref{eq:seed}, after reversing signs of individual arrays as needed, we have
+\begin{equation}\label{eq:lambda}
+ D_j\simeq u^j(u^j)^*,\qquad
+ \Tr_{\rm aux}\big(u^j(u^j)^*\big)=\lambda_j P,\qquad
+ \lambda_j\ge0,\qquad \sum_j\lambda_j^2\simeq1 .
+\end{equation}
+Here $u^j$ is the stacked vector of three auxiliary coefficients. For the second type take $u^j=0$, using positive definiteness on the real symmetric subspace. Signs do not affect either coordinate of the cone. The last equality follows by comparing the squared norms of the old corners, since $\|u^j\|^2=\lambda_j\tr P$. The constants are uniform because there were only eight possible compressed sizes.
+
+\subsection*{The first two derivatives at a node}
+
+We give the estimates for arbitrary sequences of summand and node indices. After passing to a subsequence we may assume either that $\lambda_j$ has a reciprocal bounded by a polynomial (the active case) or that it is negligible (the inactive case). Indeed if it is not negligible, some subsequence satisfies $\lambda_j\ge c r^{-a}$ with $c>0$. When a conclusion holds in both cases it holds uniformly. Otherwise select indices realizing a maximal error bounded below by an inverse polynomial on a subsequence, and apply the dichotomy there. This will justify summing the estimates over both kinds of indices.
+
+Fix a node $i$. Write $C_j$ for the diagonal block of $\widetilde X_j$ there, and $B_j$ for its row against the three old coordinates. Consider first an active index. We claim that for an auxiliary column $w_j$ of polynomial norm,
+\begin{equation}\label{eq:row}
+                  B_j\simeq w_j(u^j)^* .
+\end{equation}
+To see this, take the output row at $n_i$, divide it by $\varepsilon$, and restrict the columns to the old coordinates. After removing the cubic basis factor $F(y)$, its expression up to negligible errors is
+\[
+       i(n_{i,2} y_1-n_{i,1} y_2) B_j(y),
+\]
+where $B_j(y)$ is the quadratic row kernel. Terms from other node columns have an extra factor $\varepsilon$. The old output in \eqref{eq:lambda} has row space spanned by the two rows $y_1 u^j(y)^*, y_2 u^j(y)^*$, where $u^j(y)$ is the quadratic with the three indicated coefficients. Its two nonzero singular values are bounded below by a fixed positive constant times $\lambda_j$. In fact the two cubic coefficient vectors are independent by polynomial multiplication, and after normalization their Gram matrix is fixed by $P$.
+
+For detail, restrict a rank-two approximant to the old columns. Its old rows already have rank two with the same lower singular value bound up to a fixed factor. They therefore span every other row of the restriction. The divided node rows have polynomial norm, since the rank approximation error is $O(\tau/\varepsilon)$ times a polynomial there. Their coefficients in the old row space can be taken of polynomial norm by the singular value bound. Replacing the old rows by their expressions from \eqref{eq:lambda} now costs a negligible error. Thus the displayed row has the form
+$(z_1 y_1+z_2 y_2)u^j(y)^*$ up to negligible error, for two auxiliary columns $z_1,z_2$. Set $y=n_i$. The norm of $u^j(n_i)$ is bounded below by a constant times $\sqrt{\lambda_j}$, by $P\succ0$. Hence the linear factor vanishes there up to negligible error. Remove its negligible component along $n_i$ and divide by $i(n_{i,2} y_1-n_{i,1} y_2)$. This division on its range is uniformly bounded by rotation and fixed degree. This proves \eqref{eq:row}.
+
+We still need $C_j$. Use local variables $x=n_i+z e'(i\pi/l)$ and $y=n_i+t e'(i\pi/l)$. Then $x_2y_1-x_1y_2=z-t$. Write
+\[
+      D'_j=B_j(b_i^0)^*,\qquad
+      H_j=b_i^0 D_j(b_i^0)^*
+\]
+with the auxiliary identities implicit. In the local kernel of $X_j$, the coefficients of $1,t,zt$ are respectively
+$\varepsilon^2 C_j,\ \varepsilon D'_j+O(\varepsilon^2\,\mathrm{poly}(r)),\
+ H_j+O(\varepsilon\,\mathrm{poly}(r))$.
+The coefficients of $t^2,z^2$ are $O(\varepsilon\,\mathrm{poly}(r))$ since one argument is a node. Multiply by $z-t$ and take the coefficient matrix through degree two in each variable. Scale its three block rows and columns by
+$\varepsilon^{-3/2},\varepsilon^{-1/2},\varepsilon^{1/2}$ respectively. The resulting matrix agrees up to negligible errors with
+\begin{equation}\label{eq:jet}
+ \begin{pmatrix}
+ 0&-C_j&-D'_j\\
+ C_j&D'_j-(D'_j)^*&-H_j\\
+ (D'_j)^*&H_j&0
+ \end{pmatrix}.
+\end{equation}
+For the first type this matrix has negligible distance to rank at most two. The coefficient extraction maps have polynomial norm and the largest loss from scaling the approximation error is $\varepsilon^{-3}$, against $\tau=\varepsilon^8$.
+
+For an inactive first-type index $H_j\simeq0$. Compress each of the three coordinates to the same unit vector $f$. The determinant is negligible, so with $z=f^*D'_jf$,
+\[
+                       |z|^2(z-\bar z)\simeq0 .
+\]
+Thus $\Im z$ is negligible uniformly, by taking a cube root. Taking an extremal eigenvector of the skew part gives $D'_j\simeq (D'_j)^*$. For the second type this holds exactly since the scalar input is real and $b_i^0$ is real.
+
+For an active index put $b=b_i^0 u^j$, $w=w_j$. Now $H_j\simeq bb^*$ and $D'_j\simeq wb^*$. Write $\rho=\|b\|$, $e=b/\rho$. In \eqref{eq:jet} scale both sides by the block diagonal factors $\rho^{1/2},\rho^{-1/2},\rho^{-3/2}$. Both $\rho$ and its reciprocal are polynomially bounded. This replaces $b$ by $e$ while leaving $C_j$ unchanged. Start an orthonormal basis at $e$. Denote $C_j$ just by $C$ in the next two equations, and number the block indices from zero. For a basis vector $f\perp e$ and any basis vector $k$ the minor on rows $(1,e),(2,e),(1,f)$ and columns $(2,e),(1,e),(0,k)$ yields
+\[
+   \det\begin{pmatrix}
+   -1&w_e-\bar w_e&C_{ek}\\0&1&\bar w_k\\0&w_f&C_{fk}
+   \end{pmatrix}\simeq0,\qquad C_{fk}\simeq w_f\bar w_k .
+\]
+Changing the last row index to $(0,f)$ gives the last row $(-w_f,-C_{fe},0)$ and hence
+\[
+            w_f(C_{ek}-w_e\bar w_k)\simeq0 .
+\]
+These estimates hold for any unit $f\perp e$ by a choice of basis. Thus the compression of $C_j$ to $e^\perp$ is known. A single transverse component of $w$ bounded below by an inverse polynomial will give the entire matrix $C_j\simeq w_jw_j^*$.
+
+\subsection*{Recovery of the trace from the moments}
+
+With the same node fixed, put
+\[
+ A_j=a_iD_j a_i^*,\qquad B'_j=B_j a_i^*,\qquad
+ \sigma_j=\tr(A_jB'_j),\qquad t_j=\tr(A_jC_j).
+\]
+In the active case $v_j=a_i u^j$ has squared norm $\lambda_j$ and is perpendicular to $e$. The row identity and the known compression give
+\[
+      \sigma_j\simeq\lambda_j v_j^* w_j,\qquad
+      t_j\simeq |v_j^*w_j|^2.
+\]
+In the inactive case both scalars are negligible because $D_j\simeq0$. Consequently $t_j\ge0$ up to negligible errors and
+$|\sigma_j|\le\lambda_j\sqrt{(t_j)_+}$ up to negligible errors, uniformly in $j$. By \eqref{momlist} and the target inner products,
+\[
+         \sum_j\sigma_j\simeq1,\qquad \sum_j t_j\simeq1.
+\]
+Combining these equalities with the squared scales gives
+\[
+      \sum_j\left[
+       \big(\lambda_j-\sqrt{(t_j)_+}\big)^2
+       +2\big(\lambda_j\sqrt{(t_j)_+}-\Re\sigma_j\big)\right]\simeq0 .
+\]
+Each term is nonnegative up to negligible errors, so $\sqrt{(t_j)_+}\simeq\lambda_j$ and $\Re\sigma_j\simeq\lambda_j^2$. The same modulus bound gives $\Im\sigma_j\simeq0$. For an active index this gives $v_j^*w_j\simeq\lambda_j$, supplying the required transverse component along $v_j/\sqrt{\lambda_j}$. We conclude that $C_j\simeq w_jw_j^*$ there.
+
+Next use the normalized derivative row $b_i$ in place of $a_i$. The target mixed moment $\tr((b_iD_* b_i^*) C_*)$ is zero. For an active index its summand is $|(b_i u^j)^*w_j|^2$ up to negligible error, and for an inactive index it is negligible. Hence $(b_i u^j)^*w_j\simeq0$ at active indices. Set $T_j=B_j b_i^*$. It follows that $\tr(T_j^2)\simeq0$ there. At inactive indices $T_j$ is Hermitian up to negligible errors by \eqref{eq:jet}, so $\tr(T_j^2)\simeq\hn{T_j}^2$. The target trace square is zero. Summing and using nonnegativity to within negligible errors shows that $T_j\simeq0$ at inactive indices. This step controls terms invisible in the old corner.
+
+Write $h_j=\hn{C_j}$. We now have $\hn{T_j}^2\simeq\lambda_j h_j$ in both cases. The target vector at the node has squared norm two, so
+\[
+     \sum_j\lambda_j h_j\simeq\sum_j\hn{T_j}^2\simeq2,\qquad
+     \sum_j h_j^2\simeq4.
+\]
+Expanding $\sum_j(h_j-2\lambda_j)^2$ gives $h_j\simeq2\lambda_j$, uniformly over all indices and nodes.
+
+Finally $Y_j=r^{-1}S^{-1}\widetilde X_j S^{-*}$. For an active summand the old rows of $S^{-1}$ contribute $3\lambda_j$ to $r\tr Y_j$ up to negligible error, since $U^{-1}P U^{-*}=I_3$. Each remaining row subtracts $a_i$ times the old rows of $\widetilde X_j$ from the corresponding node. Its trace contribution is
+\[
+    \tr C_j-2\Re\tr(B'_j)+\tr A_j
+       \simeq 2\lambda_j-2\lambda_j+\lambda_j=\lambda_j .
+\]
+Thus $\tr Y_j\simeq\lambda_j$ at active indices with our choice of signs. When $l=0$ this follows from the old rows alone. At inactive indices the square of the trace is at least $\lambda_j^2$ up to negligible error. Since the second type has $\lambda_j=0$, this proves
+$\sum_{j\in I}(\tr Y_j)^2\ge 1$ up to negligible error. It contradicts \eqref{eq:close} because $1/(r-1)-1/r=1/(r(r-1))$. This proves the lemma.
+\end{proof}
+
+\section{Observable costs under repetition}\label{sec:amplify}
+
+We first convert the separation into a form on all physical matrices, including matrices of nonzero trace. This extra freedom matters when the final example is put in a larger space. All polynomial bounds in this section are independent of the number of repetitions and of $p$.
+
+\subsection*{A scalar penalty for rank-two tests}
+
+Use the integer $n$ in Lemma~\ref{lem:sep}. Projection of the target onto the closed cone gives a unit separating functional nonnegative on the cone and at most $-r^{-n}$ on the target. Indeed, take the unit vector from the target towards its projection, which is orthogonal to the projection. Its scalar component $\beta$ is nonnegative by the vertical ray. Add $\delta=r^{-n}/2$ times the trace of the moment to this functional and denote the resulting form component by $Q$. Thus $0\le\beta\le1$, $Q$ has polynomial norm and
+\begin{align}
+  Q^{(r)}(Z_*)+\beta/r&\le-\delta,\label{eq:targetQ}\\
+  Q^{(m)}(Y)+(\beta/s)(\tr Y)^2&\ge\delta\hn Y^2,\label{eq:safeQ}\\
+  Q(Y)&\ge\delta\hn Y^2\quad\text{if } TYT^*\text{ is real}.\label{eq:realQ}
+\end{align}
+In \eqref{eq:safeQ} we require $m\le 2(r+1)$ and rank-two approximation error at most $\tau\hn Y$ for $K_m(Y)$. Recall $s=r-1$.
+
+Let $\Pi$ denote orthogonal projection to $\cL$ on $\Herm(H_r)$. Write
+\[
+        Q_L=Q\circ K^{-1}\circ\Pi,\qquad
+        \ell=\tr\circ K^{-1}\circ\Pi .
+\]
+The maps $K$ and its inverse on $\cL$ have polynomial norms by the choice of $\varepsilon$. For any linear functional $\ell$ put $\ell_m=\ell\otimes\Id_m$ on block arrays, using Hermitian coefficient bases. We seek two forms $q_b,q_a$ on $\Herm(H_r)$ such that
+\begin{align}
+   q_b|_{\cL}&=Q_L|_{\cL},\qquad q_a\succeq0,\qquad q_a|_{\cL}=0,\label{eq:baseforms}\\
+   q_b^{(m)}(D)+(\beta/s)\big(\tr\ell_m(D)\big)^2&\ge0
+       \quad(\rank D\le2,\ m\ge1).\label{eq:basebound}
+\end{align}
+There is no trace condition on the Hermitian $D$ here.
+
+For these inequalities we may take
+\[
+ q_b(X)=Q_L(X)+P_0(X)+B_0\hn{(1-\Pi)X}^2,\qquad
+ q_a(X)=P_0(X)+B_0\hn{(1-\Pi)X}^2,
+\]
+where $P_0$ is any positive semidefinite form vanishing on $\cL$ and $B_0$ is sufficiently large, of polynomial size. Indeed the range of $D$ is spanned by at most two vectors, each with $r+1$ auxiliary components. Restrict the auxiliary space to their span, preserving both expressions in \eqref{eq:basebound}. We may assume $m\le2(r+1)$. Write $\Pi_m=\Pi\otimes\Id_m$ and $Y=K_m^{-1}(\Pi_m D)$. If $\hn{D-\Pi_mD}\le\tau\hn Y$ then \eqref{eq:safeQ} applies with $D$ itself as the approximant. Otherwise the penalty dominates $|Q^{(m)}(Y)|$ for $B_0\ge\|Q\|_{\op}/\tau^2$. This proves \eqref{eq:basebound}.
+
+\subsection*{Realizing both forms with a common signed part}
+
+To realize a form on a subspace, extend the cost formula to arbitrary Hermitian inputs by placing any missing signed mass at the eigenvalue zero. Explicitly, for $A=\sum_a a P_a$ define
+\[
+  N_{\alpha,A}(X)=\frac12\sum_{a,b}
+  \big(|a|^\alpha+|b|^\alpha-|a-b|^\alpha\big)\tr(P_a X)\tr(P_b X).
+\]
+It equals $q_{G_\alpha(A)}$ on traceless inputs and gives $(\tr AX)^2$ at $\alpha=2$. For $A$ extended by zero on a complementary space the form on traceless inputs is therefore $N_{\alpha,A}$ of their compression.
+
+Put $D_0=r+1$, $\alpha=2+\eta$. We construct a positive sum $N$ of the forms $N_{\alpha,A}$ and choose $P_0$ so that
+\begin{equation}\label{eq:common}
+              q_b=N+P_b,\qquad q_a=N+P_a
+\end{equation}
+with $P_b,P_a$ positive semidefinite of polynomial norm. The sum of weights in $N$ will be polynomial times $1/\eta$ and all $\|A\|_{\op}\le2$.
+
+Use two orthonormal bases of $H_r$ given by the normalized evaluation vectors $p_i,q_j$ at the angles
+\[
+          i\pi/D_0,\qquad(j+1/2)\pi/D_0 \qquad(0\le i,j<D_0).
+\]
+These are real vectors in real coordinates. Summing the Fourier series for the inner product at angular difference $\theta$ gives $\sin(D_0\theta)/(D_0\sin\theta)$. Thus $1/D_0\le c_{ij}=|p_i^*q_j|<1$. For $A=p_i p_i^*+q_j q_j^*$ the two nonzero eigenvalues are $a=1-c_{ij}$ and $b=1+c_{ij}$. For $X\in\cL$ both diagonal evaluations are zero. In particular $\tr AX=0$. With $\mu_z=\tr(P_zX)$ we have $a\mu_a=-b\mu_b$. Substituting these weights into the extension gives
+\[
+ -N_{\alpha,A}(X)=
+ \frac{b^{\alpha-1}-a^{\alpha-1}-(b-a)^{\alpha-1}}{ab(b-a)}
+                  \big(\tr(A^2 X)\big)^2 .
+\]
+The coefficient is at least $2\eta b^{\alpha-4}\ge\eta/2$. Indeed, for $z=a/b$ apply $1-z^\eta\ge\eta(1-z)$ to both $z$ and $1-z$ and add with weights $z,1-z$. Since $\tr(A^2X)=2(p_i^*q_j)\Re(p_i^* Xq_j)$, summing gives
+\begin{equation}\label{eq:grid}
+      -\sum_{i,j}N_{\alpha,A_{ij}}(X)
+           \ge (2\eta/D_0^2)\hn{\Re X}^2,\qquad X\in\cL .
 \end{equation}
 
-There are two bounds on $a$. First,
+Take $N=(L/\eta)\sum_{i,j}N_{\alpha,A_{ij}}$, with a positive polynomial $L$ to be chosen. Let $P_0$ be the same sum using exponent two with the same weights. This is a positive form vanishing on $\cL$. The difference $N_1=N-P_0$ has polynomial norm independent of $\eta$. For $0\le x\le2$, $|x^{2+\eta}-x^2|\le C\eta$ by differentiation. There are at most three projections in each spectral sum, each of Hilbert--Schmidt norm at most $\sqrt{D_0}$. Also $N_1$ and its cross terms vanish on purely imaginary Hermitian inputs since all the spectral projections are real.
+
+On the purely imaginary subspace of $\cL$ the form $Q_L$ is at least $\delta\|K\|_{\op}^{-2}$ times the squared norm, by \eqref{eq:realQ} and the expression for $J$ in real coordinates. Let this lower coefficient be $a_0$ and put $b_0=\|Q_L\|_{\op}$. For $X\in\cL$ put $x=\hn{\Re X}$ and $y=\hn{\Im X}$. Then
 \[
- a^2\le\hn D^2=2(\tr G)^2-2|v^*w|^2\le2m .
+  (Q_L-N_1)(X)\ge
+    \tfrac12 a_0 y^2+
+       (2L/D_0^2-b_0-2b_0^2/a_0)x^2 .
 \]
-For the other, let $P_1,P_2$ project onto the first and second physical copies. If $v_i$ denotes the corresponding component of $v$, then
+We can therefore choose polynomial $L$ so that this form is positive definite on $\cL$ with inverse-polynomial least eigenvalue. On the real part of $\cL$ the same holds for $-N_1$ by \eqref{eq:grid}. Its purely imaginary part is in the kernel on the entire space. For either form the remaining cross terms with $\cL^\perp$ have polynomial norm. If the positive lower bound on the relevant part of $\cL$ is $a$ and the operator norm on the whole space is $b$, adding $(b+2b^2/a)\hn{(1-\Pi)X}^2$ suffices by completing a square. Increasing $B_0$ to cover both choices proves \eqref{eq:common}. In particular the potentially large term $P_0$ has cancelled in each of the two positive corrections.
+
+\subsection*{Repetition without growth in operator norm}
+
+Let $N_0$ be a positive integer and take the physical space
+$H=(H_r\otimes\C^{N_0})\oplus H'$ with arbitrary $H'$. Denote compression to the first summand by $X\mapsto X_0$, and partial trace over $\C^{N_0}$ by $R_0$. Define on traceless Hermitian inputs
+\begin{equation}\label{eq:amp}
+ q(X)=\frac{q_b^{(N_0)}(X_0)+q_a(R_0 X_0)}{N_0}
+             +\beta\ell(R_0 X_0)^2 .
+\end{equation}
+The second form supplies the second pairing in the finite average below. It vanishes on the intended witness.
+
+We claim that $q=q_C$ for an observable cost $C\in\mathcal C_p$ with $\|C\|_{\op}\le C_1 r^{M_1}/\eta$ for absolute constants $C_1,M_1$. Extend all observables by zero on $H'$. We use a finite distribution on unit vectors $z\in\C^{N_0}$. With probability $1/(N_0+1)$ take a uniformly chosen coordinate vector. Otherwise let the entries be independent uniform cube roots of unity divided by $\sqrt{N_0}$. Write $P_z=zz^*$. We claim
+\begin{align*}
+ &(N_0+1)\,\mathbb E_z\, q_{G_\alpha(A\otimes P_z)}(X)\\
+ &\hspace{10mm}=\frac{N_{\alpha,A}^{(N_0)}(X_0)+N_{\alpha,A}(R_0 X_0)}{N_0}.
+\end{align*}
+Indeed the left side averages the form of the compression along $z$. For Hermitian $F,G$ use
 \[
-             \|v_i\|^2=\tr(P_i VV^*)\le\sqrt r\,\hn{VV^*}=\sqrt r,
+ \mathbb E_z(z^*Fz)(z^*Gz)=
+       \frac{\tr(FG)+\tr F\,\tr G}{N_0(N_0+1)} .
 \]
-and likewise for $w_i$. The number $\sqrt2 a$ is the sum of the two nonnegative terms $|e^*v_1|^2,|e^*w_2|^2$ minus the two terms $|e^*w_1|^2,|e^*v_2|^2$. Thus $a^2\le2r$. With $a^2\le2l$, \eqref{almost} gives the lower bound in \eqref{profile}. It also gives pure-state positivity directly at $m=1$.
-
-To attain the lower bound for $l>t$, take $V,W$ to be the inclusions of the first $l$ coordinates into the two copies, both scaled by $l^{-1/4}$. They have $\tr(G^2)=1$. Their images in \eqref{jdef} are $\sqrt{2/l}\,J(B)$, padding $B$ by zeros. The squared trace functional on $\Herm(\C^l)$ has form trace $l$ and the squared norm has trace $l^2$. Thus the gap is $(2/l)(tl-l^2)=2(t-l)$. For $l\le t$ use equal marginals. Theorem~\ref{polar} proves \eqref{profile} and the first two parts of Theorem~\ref{th:profile}.
-
-\section{How far up the rank hierarchy must one go?}\label{sec:shift}
-
-For the upper bound in Theorem~\ref{th:profile}, suppose $C\in\TT_{d-1}$. Consider a full-rank polar pair $V,W:\C^d\to H$. As $VW^{-1}$ is unitary, there is a unit $x$ with $Vx=\lambda Wx$ for $|\lambda|=1$. Use a basis beginning with $x$. The diagonal projection $xx^*$ has zero image under $\Pair$. For $y\perp x$, the image of $xy^*+yx^*$ is
+Indeed the independent phases retain the two pairings of the two conjugated indices with the unconjugated indices. They count an entry with all four indices equal only once. The coordinate-vector part supplies exactly the missing copy of that term. Expansion in a Hermitian orthonormal basis gives the asserted identity, directly as a finite average. With $\Pi_z=I_{H_r}\otimes P_z$ extended by zero, the cost inside the average is bounded above by
 \[
-        (Wx)(\bar\lambda Vy-Wy)^*+(\bar\lambda Vy-Wy)(Wx)^* .
+            4^\alpha(\Pi_z\otimes I+ I\otimes\overline{\Pi_z})
 \]
-This matrix is traceless of rank at most two. Replacing $y$ by $iy$ also covers the imaginary unit. Thus these contributions are nonnegative by $\PP_1$. The remaining terms form the gap for the restrictions of $V,W$ to $x^\perp$, which is nonnegative by $\TT_{d-1}$ and homogeneity. This proves the upper bound. Proposition~\ref{neg} already deals with $d=2,3$.
+by its spectrum and support. Since $\|\mathbb E\Pi_z\|_{\op}=1/N_0$, the prefactor $N_0+1$ costs only a bounded factor.
 
-We first show $\TT_{r-1}\ne\TT_r$ for $d\ge r+2$. This supplies all the strict inclusions in Theorem~\ref{th:profile} except the last, without a computer calculation. The basic device is to use one coordinate with two separate images and to shift all the other coordinates by one position. A rank-two constraint will force every competing test that sees the separate coordinate to have a particularly simple form.
+For the positive corrections in \eqref{eq:common} use spectral decompositions into at most $(r+1)^2$ squares with polynomially bounded weights. A square $(\tr AX)^2$ in $P_b$ uses the observables $A\otimes F_j/\sqrt{N_0}$, with $(F_j)$ a Hermitian orthonormal basis. Their quadratic costs have sum of bounded norm when $\hn A=1$, since $\sum_j F_j^2=N_0 I$ and
+$G_2(B)\preceq2(B^2\otimes I+I\otimes\overline{B^2})$. The basis identity follows directly using diagonal units and normalized symmetric and skew pairs. A square in $P_a$ uses $A\otimes I/\sqrt{N_0}$. The last term uses $\sqrt\beta\,A_\ell\otimes I$, where $\ell(X)=\tr(A_\ell X)$ and $\hn{A_\ell}$ is polynomially bounded. This realizes \eqref{eq:amp}. Exponent transfer to $p$ when needed preserves the cost operator itself, so the asserted norm bound follows.
 
-\subsection*{Two overlapping embeddings}
+\subsection*{Rank of the failing pair}
+
+Consider \eqref{blockD} with $m$ columns. Its compression $D_0'$ to the repeated physical subspace, retaining the column factor, has rank at most two. Coefficient sums for successive factors can be taken together by using tensor products of Hermitian orthonormal bases. Set $Z=\ell_m((R_0\otimes\Id_m)D_0')$. The trace of $Z$ is $\tr\ell_{N_0m}(D_0')$. Thus \eqref{eq:baseforms}--\eqref{eq:basebound} give
+\[
+ q^{(m)}(D)\ge-\frac{\beta}{s N_0}(\tr Z)^2+\beta\hn Z^2\ge0
+                        \quad\text{for }m\le sN_0 .
+\]
+The last inequality uses $(\tr Z)^2\le m\hn Z^2$. This is the reason for the scalar coordinate in Lemma~\ref{lem:sep}.
+
+At $m=rN_0$, use the two maps
+\[
+      \frac{(V_\pm T)\otimes I_{N_0}}{\sqrt{rN_0}}
+\]
+into the first summand. Their common Gram matrix is $G=(T^*T\otimes I_{N_0})/(2rN_0)$. Up to reordering factors the resulting $D$ is $K_r(Z_*)$ tensored with the unit maximally entangled projection on the two $N_0$ factors. Its squared Hilbert--Schmidt factor is one, so the first term in the numerator of \eqref{eq:amp}, evaluated by the coefficient sum, is $Q^{(r)}(Z_*)$. The second is zero since all physical coefficients after the partial trace are in $\cL$. For the last term $Z=I_{rN_0}/(rN_0)$, as $\ell\circ K=\tr$. It follows that
+\[
+        q^{(rN_0)}(D)=\frac{Q^{(r)}(Z_*)+\beta/r}{N_0}
+        \le-\frac{\delta}{N_0},\qquad
+        \tr G^2=\frac{\tr((T^*T)^2)}{4r^2 N_0}.
+\]
+The factor $N_0$ cancels on normalizing. Dividing also by the cost norm gives a loss at least $c_2\eta r^{-M_2}$ with absolute $c_2>0,M_2\ge1$. This uses only the polynomial upper bound for $\|T\|_{\op}$.
+
+\subsection*{Choosing the two dimensions}
+
+If $R=2$, use \eqref{profile} with $r=2,t=1$, noting $1-2^{-(p-2)}\ge\eta/2$. Otherwise $R\ge3$. We choose $r,N_0$ to satisfy
+\[
+  k\le(r-1)N_0,\qquad rN_0\le R,\qquad(r+1)N_0\le d,
+                      \qquad r\le12R/(R-k).
+\]
+For $R-k<4$ take $N_0=1$ and $r=R$. Otherwise put
+\[
+ N_0=\lfloor(R-k)/4\rfloor,\qquad
+ r=\max\{3,\lfloor k/N_0\rfloor+2\}.
+\]
+Now $(r-1)N_0\ge k$ and $rN_0\le k+3N_0$. The remaining bounds follow from $4N_0\le R-k\le8N_0$. Theorem~\ref{polar} gives the lower bound of \eqref{acc} and hence proves Theorem~\ref{th:accuracy}. In particular $k=j-1$, $2\le j\le d-1$, gives every strict inclusion in Theorem~\ref{th:profile}. The equality at $d-1$ follows from \eqref{eq:full}.
+
+\section{A spectral application}\label{sec:three}
+
+For a Hermitian matrix $B$ write $\osc(B)=\lambda_{\max}(B)-\lambda_{\min}(B)$. A useful consequence of \eqref{Dgap} is the bound
+\begin{equation}\label{spread}
+ \hn{V^*BV-W^*BW}^2
+ \le\frac{\osc(B)^2}{2}\sum_{L\in\B}\hn{\Pair(L)}^2
+ \qquad(s=1).
+\end{equation}
+Indeed the sum on the right is $\hn D^2$ for \eqref{blockD}. The trace norm of $V^*BV-W^*BW$ is the supremum of $|\tr(D(B\otimes\bar L))|$ over Hermitian contractions $L$. Subtracting the midpoint of the extreme eigenvalues from $B$ leaves this unchanged and bounds the supremum by $\tn D\,\osc(B)/2$. Apply $\tn D\le\sqrt2\hn D$ and the bound of the Hilbert--Schmidt norm by the trace norm.
+
+
+Let $W$ be the sum of $G_2(F)$ over any real orthonormal basis of $\Herm_0(\C^3)$. Then $M_W$ is the identity. By exponent transfer it belongs to every order $p>2$. For $p>2$ set
+\[
+ A=\diag(-1,0,1),\qquad C_c=G_p(A)+cW,\qquad
+                \beta=(2^p-4)/6,\quad c\ge0.
+\]
+\Needspace{5\baselineskip}
+\begin{theorem}
+The centred cost of $C_c$ is nonnegative on all unassisted mixed inputs exactly for $c\ge3\beta/4$. For $3\beta/4\le c<\beta$ it passes every such test and fails a pure test with a two-dimensional ancilla.
+\end{theorem}
+\begin{proof}
+The nonzero eigendirections of $M_{G_p(A)}$ are
+\[
+ V_0=\diag(1,-2,1)/\sqrt6,\qquad V_1=\diag(1,0,-1)/\sqrt2
+\]
+with eigenvalues $-\beta$ and $2^{p-1}$, by \eqref{third}. Since $\osc(V_0)^2/2=3/4$, \eqref{spread} bounds the polar gap below by $(c-3\beta/4)\sum_{L\in\B}\hn{\Pair(L)}^2$. Theorem~\ref{polar} proves sufficiency. Equivalently, one can use the pure-state criterion and Proposition~\ref{neg}. For sharpness take $u=(e_1+e_3)/\sqrt2$, $v=e_2$ and $Z=(uu^*-vv^*)/\sqrt2$. Then $\hn Z=1$, $\tr(V_1Z)=0$ and $(\tr(V_0 Z))^2=3/4$. If $c<\beta$, the direction $V_0$ has negative form value and inertia $(2,1)$, so level two detects it.
+\end{proof}
+
+\section{A dual test and the spectrum of a witness}\label{sec:dual}
+In this section $K$ is any finite-dimensional complex Hilbert space. Let $J$ be the antiunitary $X\mapsto X^*$ on its Hilbert--Schmidt space. Suppose $C=C^*$ and $JCJ=C$. All observable costs have this symmetry. Define the set of one-body potentials
+\[
+    \D_C=\{B=B^*: B\otimes I+I\otimes\bar B\preceq C\}.
+\]
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{dual}
+The centred cost is nonnegative on every pair of states on $K$ if and only if
+\[
+           B\otimes I+I\otimes\bar D\preceq C
+                  \qquad(B,D\in\D_C).
+\]
+Every failure is witnessed by two isospectral states and a pure joint coupling. More precisely, if the displayed inequality fails, a unit vector of negative expectation for its slack gives such a coupling.
+\end{theorem}
+\begin{proof}
+Finite-dimensional quantum Kantorovich duality \cite{dualpaper} expresses $L_C(\rho,\sigma)$ as the supremum of $\tr(B\sigma)+\tr(D\rho)$ over $B\otimes I+I\otimes\bar D\preceq C$. Here the primal is feasible, and sufficiently negative scalar potentials are strictly dual feasible, including when a marginal is singular. Conjugation by $J$ interchanges the two potentials. For a self-coupling their average is feasible and preserves the objective. Consequently
+\[
+                \tfrac12 L_C(\rho,\rho)=\sup_{B\in\D_C}\tr(B\rho).
+\]
+If the operator inequality holds, take its expectation in any coupling, then take separate suprema in $B,D$. This gives the required lower bound. Conversely, suppose the slack has negative expectation in the unit vector corresponding to $X$ with $\tr(X^*X)=1$. The two marginals are $\sigma=XX^*$ and $\bar\rho=\overline{X^*X}$. The cross minimum is at most this trial cost. The two self terms in the last display are at least $\tr(B\sigma)$ and $\tr(D\rho)$. Subtracting gives strict negativity.
+\end{proof}
+With the entries of $C$ as parameters the criterion consists of universal real polynomial inequalities, using principal minors and real and imaginary parts. It gives a finite-dimensional decision criterion without optimization over marginals. Its value for individual families still depends on finding tractable inequalities.
+
+\section{Two questions on the size of the loss}
+
+Fix $p>2$. Is $W_p(d;d-2,d)$ of order $d^{-3}$? The upper bound uses only the interaction of two consecutive eigenvectors with a hyperplane. The construction for the lower bound loses powers in the separation and in converting the separating functional into observables. A related question is whether $W_p(d;k,d)$ is comparable to $((d-1-k)/d)^3$ throughout $1\le k\le d-2$. When the failing rank is at most half the dimension, the disjoint construction shows a linear dependence on the omitted fraction instead.
+
+\subsection*{Scope of the formal checks}
+
+The Lean supplement proves the sufficient direction of Theorem~\ref{th:aux} for the finite observable families specified there, with density operators and the infimum over couplings in the statement. Its other results include parts of the polar argument, finite identities for the shift and moment tests, and separate checks of the exterior-product calculation in real coordinates, the rank deletion inequalities, spectral window selection, the three minors in \eqref{eq:jet}, moment estimates and the repetition bounds. These checks do not cover the full proof of either rank theorem. In particular the semialgebraic estimate, limiting argument, construction of observables and operator-norm bounds use the proofs in the text. The integer verification in Appendix~\ref{app:cert} runs separately.
+
+\appendix
+\section{Two overlapping embeddings}\label{sec:shift}
+Here we give a separate construction showing $\TT_{r-1}\ne\TT_r$ for $d\ge r+2$. It works without the integer certificate and determines the sharp coefficient for a restricted form. The basic device is to send one coordinate to two separate images and to shift all other coordinates by one position. A rank-two constraint forces every competing test that sees the separate coordinate to have a simple form.
 
 Fix $r\ge2$, $n=r-1$, $d\ge r+2$ and an orthonormal set
 $f_0,f_1,e_0,\ldots,e_n$ in $H$. Decompose $\C^r=F\oplus M$ with $F=\C$ and $M=\C^n$. Define isometries $U_0,U_1:\C^r\to H$ by sending the first coordinate to $f_0,f_1$, respectively, and coordinate $i$ of $M$, numbered $0\le i<n$, to $e_i,e_{i+1}$. Set
@@ -408,6 +994,7 @@ $f_0,f_1,e_0,\ldots,e_n$ in $H$. Decompose $\C^r=F\oplus M$ with $F=\C$ and $M=\
 \]
 The matrix entries in the $f_0$ row give the first row of $B$. In the long block the entries are consecutive differences $B_{ij}-B_{i-1,j-1}$ with zero boundary values, using $M$ indices. Thus $J$ is injective, as is its extension $J_m$ to matrices with $m$-by-$m$ entries.
 
+\Needspace{5\baselineskip}
 \begin{lemma}\label{rigid}
 Let $X$ be Hermitian on $(F\oplus M)\otimes\C^m$ and $\rank J_m(X)\le2$. Either $X_{FF}=X_{FM}=0$ or $X=\pm zz^*$ for some vector $z$.
 \end{lemma}
@@ -459,7 +1046,7 @@ $\gamma_m=\varepsilon+(1+\varepsilon h)a$ give
 Indeed $\tr(S^2)=\tr((sP+D_0)^2)$, and expanding the two squares gives the result. As $a\le1$, every term is nonnegative. The choice $D_0=a s(I-P)$ realizes equality with $sT>0$ when $s>0$. There are enough rows to realize it because $h\le n$. Any increase of $c$ makes this value negative. This proves \eqref{eq:gamma}.
 
 Now $\gamma_1>\cdots>\gamma_{n+1}$. Take $\varepsilon=1$ and
-$c=(\gamma_n+\gamma_{n+1})/2$. At $m\le n$ the coefficient sum is strictly positive on nonzero admissible arrays: if $sT=0$ this follows directly from \eqref{margin}, and otherwise it follows by strict decrease in $c$. At $m=n+1$ use the corresponding $a$ and $S_*=\diag(1,aI_n)$. The maps $V=U_0\sqrt{S_*}$ and $W=U_1\sqrt{S_*}$ have common Gram matrix $S_*$ and realize the negative sum. After normalization its value is
+$c=(\gamma_n+\gamma_{n+1})/2$. At $m\le n$ the coefficient sum is strictly positive on nonzero admissible arrays. If $sT=0$ this follows directly from \eqref{margin}, and otherwise it follows by strict decrease in $c$. At $m=n+1$ use the corresponding $a$ and $S_*=\diag(1,aI_n)$. The maps $V=U_0\sqrt{S_*}$ and $W=U_1\sqrt{S_*}$ have common Gram matrix $S_*$ and realize the negative sum. After normalization its value is
 \[
               -\frac{(\gamma_n-\gamma_{n+1})na}{1+na^2}.
 \]
@@ -495,318 +1082,8 @@ Every complex row occurs, by recursion. Use real and imaginary coordinate choice
 
 A sufficiently large multiple of this sum is consequently bounded above by $-2c\hn{B_{FM}}^2$. To see this, restrict to the orthogonal complement of its kernel, where the negative of the sum has a positive least eigenvalue. The map $J(B)\mapsto B_{FM}$ vanishes on the kernel. The remaining difference to \eqref{shift} is positive semidefinite on $\cL$, so extend its squares to $\cV$. Exponent transfer realizes all terms at order $p$.
 
-Finally add to the form a large multiple of $\hn{\operatorname{proj}_{\cL^\perp}Z}^2$. In \eqref{Dgap} this adds the same multiple of the sum of the squared distances of all coefficients from $\cL$. On the compact set of unit $D$ of rank at most two with zero physical partial trace at $m=n$, the sum vanishes exactly when $D=J_n(X)$. There strict positivity was proved above. A single sufficiently large multiple thus gives positivity throughout this compact set. Padding covers all $m\le n$. The negative example at $m=r$ is unchanged, and dividing its gap by $\tr(S_*^2)$ normalizes it. Theorem~\ref{polar} proves $\TT_{r-1}\ne\TT_r$, giving the claimed strict inclusions for $d\ge r+2$. We turn to $d=r+1$.
+Finally add to the form a large multiple of $\hn{\operatorname{proj}_{\cL^\perp}Z}^2$. In \eqref{Dgap} this adds the same multiple of the sum of the squared distances of all coefficients from $\cL$. On the compact set of unit $D$ of rank at most two with zero physical partial trace at $m=n$, the sum vanishes exactly when $D=J_n(X)$. There strict positivity was proved above. A single sufficiently large multiple thus gives positivity throughout this compact set. Padding covers all $m\le n$. The negative example at $m=r$ is unchanged, and dividing its gap by $\tr(S_*^2)$ normalizes it. Theorem~\ref{polar} proves $\TT_{r-1}\ne\TT_r$, giving the claimed strict inclusions for $d\ge r+2$.
 
-\section{The first failure at rank three in dimension four}\label{fourth}
-
-The first remaining case of Section~\ref{sec:shift} is $d=4$, $r=3$. We give a computer-assisted proof using a small quadratic form. The finite certificate in Appendix~\ref{app:cert} uses integer operations throughout.
-
-\begin{theorem}\label{th:four}
-For each $p>2$ a sum of order-$p$ costs on $\C^4$ is nonnegative after centring whenever either marginal has rank at most two, yet is negative on some isospectral pair of rank three. In particular $h(4)=3$.
-\end{theorem}
-
-\subsection*{One shift and the diagonal of a polynomial kernel}
-
-Number coordinates from zero. View $\C^3$ and $\C^4$ as coefficient spaces of polynomials of degrees at most two and three. Let $U_0,U_1:\C^3\to\C^4$ multiply a polynomial by $1,x$, respectively. Fix an invertible real Vandermonde matrix $T$ with rows $(1,t,t^2,t^3)$ at four distinct real points. The matrix $T^*T$ has constant entries on each anti-diagonal. Thus $U_0^*T^*TU_1=U_1^*T^*TU_0$, so
-\[
- V_\pm=T(U_0\pm i U_1)/\sqrt2
- \qquad\text{have equal Gram matrices}.
-\]
-Define $J(B)=V_+ B V_+^*-V_- B V_-^*$, with range $\cL$ on $\Herm(\C^3)$. Write $B(x,y)=\sum_{j,k}B_{jk}x^j y^k$ for the polynomial kernel of a matrix, also when its entries are blocks. Undoing the congruence by $T$ turns $J$ into multiplication by $i(x-y)$. This proves injectivity.
-
-Suppose $D=J_m(X)\ne0$ has rank at most two, with $J_m=J\otimes\Id_m$ acting on the first tensor factor. Since $\Tr_H D=0$, it has one eigenvalue of each sign. After undoing the congruence we have
-\begin{equation}\label{keridentity}
- i(x-y)X(x,y)=p_1(x)p_1(y)^*-p_2(x)p_2(y)^*
-\end{equation}
-for vector polynomials of degree at most three. In polynomial identities the star acts on the coefficients only. At each real $x=y$ the two vectors have the same outer product. Consequently all their two-row minors vanish identically, and $p_2$ is a scalar rational multiple of $p_1$.
-
-Write this ratio as $b/a$ in lowest terms. Polynomial divisibility gives $p_1=a h$ and $p_2=b h$ with a common vector polynomial $h$. The identity $a\bar a=b\bar b$ and coprimality force $b$ to be $\bar a$ times a constant of modulus one. Indeed $a$ divides $\bar b$, and the degrees are equal. Hence, for $\ell=\deg a$,
-\begin{equation}\label{gh}
- X(x,y)=g(x,y)h(x)h(y)^*,\qquad
- g(x,y)=\frac{a(x)\bar a(y)-\bar a(x)a(y)}{i(x-y)} .
-\end{equation}
-The coefficient matrix of $g$ is real symmetric of size $\ell$, and $h$ has degree at most $3-\ell$. A constant ratio would give $D=0$, so $\ell=1,2,3$ exhaust the cases. This restriction on the common factor is the reason a finite certificate is feasible.
-
-\subsection*{A form that distinguishes the three cases}
-
-For $a>b$ set $R_{ab}=E_{ab}+E_{ba}$ and $I_{ab}=i(E_{ab}-E_{ba})$. Use the following real basis $(A_j)_{j=0}^8$ of $\Herm(\C^3)$.
-\[
-  E_{00},\ E_{11},\ R_{10},\ I_{10},\ E_{22},\ R_{20},\ I_{20},\ R_{21},\ I_{21}.
-\]
-For a real symmetric matrix $M$ of size nine let
-\[
- \tau(S)_j=\tr(A_j S),\qquad
- q_M(B)=\sum_{a,b=0}^8 M_{ab}\tr(A_a B A_b B).
-\]
-For this paragraph the coefficient sum $q_M^{(m)}$ is defined as in Section~\ref{sec:rank}, on all Hermitian blocks without a trace restriction. Orthogonality of the coefficient basis gives
-\begin{equation}\label{exchange}
- q_M^{(m)}(X)=\sum_{a,b}M_{ab}\tr\big((A_a\otimes I_m)X(A_b\otimes I_m)X\big).
-\end{equation}
-
-\begin{lemma}[Integer certificate]\label{lemma:certificate}
-There is an $M\succeq0$ with the following three properties.
-\begin{enumerate}
-\item Its kernel is the line $\R\tau(P)$ for some $P\succ0$.
-\item $q_M$ is positive definite on the real symmetric matrices of size three.
-\item Let $L_0,L_1:\C^2\to\C^3$ multiply polynomials by $1,x$, respectively. For every nonzero $S\succeq0$ of size two put
-$(K_a)_{ij}=\tr(L_i^*A_a L_j S)$ for $0\le i,j\le1$. Then
-\begin{equation}\label{gcond}
-       \sum_{a,b}M_{ab}\tr(g K_a g K_b)>0
-       \qquad (0\ne g=g^{\mathsf T}\in\R^{2\times2}).
-\end{equation}
-\end{enumerate}
-\end{lemma}
-The table and proof are in Appendix~\ref{app:cert}. We explain how these tests control the three factorizations.
-
-If $\ell=1$ in \eqref{gh}, $X$ is a real multiple of $zz^*$ for a coefficient vector $z\in\C^3\otimes\C^m$. At $zz^*$ the right side of \eqref{exchange} is $\tau(S)^{\mathsf T}M\tau(S)$ for $S=\Tr_{\C^m}(zz^*)$. This is nonnegative for all $m$, with equality precisely when $S$ is a positive multiple of $P$ for $z\ne0$. Equality requires $m\ge3$. If $\ell=3$, $h$ is constant, so $X=g\otimes hh^*$ and the answer is $q_M(g)\|h\|^4>0$.
-
-If $\ell=2$, let $z\in\C^2\otimes\C^m$ be the coefficient vector of $h$ and form the matrix $Z$ with columns $(L_i\otimes I_m)z$, $i=0,1$. Then $X=ZgZ^*$ and $Z^*(A_a\otimes I_m)Z=K_a$ for $S=\Tr_{\C^m}(zz^*)$. Cyclicity in \eqref{exchange} gives \eqref{gcond}. We have proved the following stronger conclusion, which we use in the next section. For any $m$ and $X\ne0$ satisfying $\rank J_m(X)\le2$,
-\begin{equation}\label{eq:seed}
- q_M^{(m)}(X)\ge0,\qquad
- q_M^{(m)}(X)=0\ \Longrightarrow\
- X=\pm zz^*,\quad \Tr_{\C^m}(zz^*)=\lambda P,\quad\lambda>0.
-\end{equation}
-In particular there is strict positivity for $m=2$.
-
-On the other hand take $V=V_+\sqrt P$ and $W=V_-\sqrt P$. In \eqref{blockD} we obtain $D=J_3(zz^*)$ with $z$ the vectorization of $\sqrt P$. Its contraction $S=P$ gives zero. Prescribe on $\cL$ the form
-\[
-                     J(B)\longmapsto q_M(B)-\delta\hn B^2 .
-\]
-By compactness on $\hn X=1$ under the closed rank constraint $\rank J_2(X)\le2$, sufficiently small $\delta>0$ preserves strict positivity at two columns. It makes the three-column trial strictly negative. We also choose $\delta$ small enough to retain positive definiteness on real symmetric $B$.
-
-\subsection*{Realizing this form by observables}
-
-The method of Section~\ref{sec:shift} applies with a different space of second moments. Set $K=T^*T$. A Hermitian $A$ is orthogonal to $\cL$ exactly when $H_A=T^*AT$ has constant anti-diagonals. This follows by equating $U_0^*H_AU_1$ and $U_1^*H_AU_0$. Such a matrix is real by Hermitian symmetry.
-
-The real span of the second moments $T^*A^2T=H_A K^{-1} H_A$ is the space of all real symmetric matrices of size four. Indeed take the rank-one matrices $u(t)u(t)^{\mathsf T}$ for $u(t)=(1,t,t^2,t^3)^{\mathsf T}$. Polarizing the products gives
-\[
- (u(t)^{\mathsf T}K^{-1}u(w))
- \big(u(t)u(w)^{\mathsf T}+u(w)u(t)^{\mathsf T}\big).
-\]
-Choose four distinct parameters close to a common value. The scalar factors are nonzero by positive definiteness and continuity, and the four vectors form a basis. This proves the span assertion with finitely many choices of $A$.
-
-It follows that if all these second moments vanish against $J(B)$, then the real part of $i(x-y)B(x,y)$ vanishes coefficientwise, so $B$ is real. For the corresponding sum of order-$\alpha$ costs, $2<\alpha<\min(4,p)$, the form on $\cL$ is nonpositive and its kernel lies in the real symmetric subspace in $B$ coordinates. The prescribed form is positive there away from zero. Subtracting a sufficiently large multiple of the nonpositive form thus gives a positive semidefinite difference, by compactness on the unit sphere. Realize the difference by positive squares, transfer to order $p$ and penalize the orthogonal complement of $\cL$ as at the end of Section~\ref{sec:shift}. This preserves the three-column failure and proves positivity on every two-column test. By Theorem~\ref{polar} this proves the asserted separation. The upper bound from Section~\ref{sec:shift} gives $h(4)=3$, proving Theorem~\ref{th:four}.
-
-\section{Adding interpolation nodes}\label{sec:extend}
-
-In dimension five the last step requires four independent columns. Start with the three coefficient vectors singled out by \eqref{eq:seed}. Multiply the corresponding vector polynomial by $x$ and perturb its value at zero. In the limit one sees the original quadratic polynomial after division by $x$. How can one tell that a fourth independent vector was needed before taking the limit?
-
-Two choices matter. First, the new value has a small but prescribed correlation with the old vectors, perpendicular to the derivative at zero. This rules out a factor of $x$ in the scalar part of \eqref{gh}. Second, we measure the new value against the derivative itself. For terms that disappear in the limit, this block becomes Hermitian after rescaling. Its trace square then measures its entire squared norm. We give the argument with several nodes at once.
-
-\begin{theorem}[Last rank]\label{th:last}
-For $r\ge4$ and $p>2$ there is a finite sum of order-$p$ costs in dimension $r+1$ which belongs to $\TT_{r-1}$ and fails the sign test on an isospectral pair of rank $r$.
-\end{theorem}
-
-\subsection*{The cone of tests}
-
-Use the construction of Section~\ref{fourth} with input polynomials of degree less than $r$, output degree at most $r$ and $r+1$ distinct real evaluation points. The resulting embedding $J$ is still multiplication by $i(x-y)$ up to congruence. For a Hermitian block array $X$ with $r$ rows of blocks of size $m$, write
-\[
-       X=\sum_\nu B_\nu\otimes A_\nu,\qquad
-       \Gamma(X)=\sum_\nu B_\nu\otimes_{\R}B_\nu,
-\]
-where the $A_\nu$ form an orthonormal basis of $\Herm(\C^m)$ and the $B_\nu$ are Hermitian. We call $\Gamma$ the second moment. It is independent of the basis. Evaluating a quadratic form $q$ against $\Gamma(X)$ gives $q^{(m)}(X)$, and the trace of this moment in Hilbert--Schmidt coordinates is $\hn X^2$. An equivalent list of its entries is
-\begin{equation}\label{momlist}
-               \tr(X_{ab}X_{cd})
-             =\sum_\nu (B_\nu)_{ab}(B_\nu)_{cd}.
-\end{equation}
-The entries of a Hermitian matrix are real-linear functions with complex values. We use bilinear products of these functions. Thus we may also use complex linear combinations of rows, with their adjoints on columns. Equalities of moments persist under every common congruence on the first factor. Taking $(c,d)=(b,a)$ gives the squared norm of a block.
-
-Put $m=r-1$. Let $\mathcal K$ be the cone generated by $\Gamma(X)$ for the following two types of array.
-\begin{enumerate}
-\item $\rank J_m(X)\le2$,
-\item $X=B\otimes ee^*$ for a real symmetric $B$ and a fixed unit vector $e\in\C^m$.
-\end{enumerate}
-The trace-one section is the convex hull of the compact set of generators with $\hn X=1$. By Carathéodory's theorem it is compact, and the number of summands can be bounded solely in terms of $r$. The cone is closed.
-
-It suffices to produce $z$ with $r$ independent coefficient vectors in $\C^r$ and $\Gamma(zz^*)\notin\mathcal K$. Indeed, separation gives a real quadratic form nonnegative on the generators and strictly negative on the target moment. Add a small positive multiple of the squared norm to get strict positivity on all nonzero generators. The second type gives precisely the strict positivity on real symmetric matrices needed to realize this form on $\cL$ by observables. The argument at the end of Section~\ref{fourth} works in any size: use the real Hankel matrices and $r+1$ nearby parameters to span the real symmetric matrices by second moments. Penalizing $\cL^\perp$ gives positivity on all nonzero $(r-1)$-column tests, by compactness as in Section~\ref{sec:shift}. Indeed, if the penalty vanishes then every coefficient lies in $\cL$, so the array equals $J_m(X)$ for a test of the first type. The target gives $D=J_r(zz^*)$ in \eqref{blockD}, using $(V_\pm\otimes I_r)z$ for the two vectors. They have common column Gram matrix of rank $r$, since $V_\pm$ are injective. The penalty is zero there. Normalize by homogeneity and apply Theorem~\ref{polar}.
-
-\subsection*{A full-rank target}
-
-Set $l=r-3$. Choose distinct real numbers $t_1,\ldots,t_l$, write $F(x)=\prod_i(x-t_i)$ and let $L_i$ be the Lagrange polynomials of degree less than $l$ for these nodes. Use the basis
-\[
-                 F,\quad xF,\quad x^2F,\quad L_1,\ldots,L_l.
-\]
-Call the first three coordinates old. The new coordinates, indexed by the nodes, are the evaluations there. In particular no orthogonality of the polynomial basis is needed.
-
-Take $u(x)=u_0+u_1x+u_2x^2$ with coefficient vectors in $\C^3$ satisfying $u_b^*u_a=P_{ab}$ for the matrix $P$ in Lemma~\ref{lemma:certificate}. They are independent. At node $i$ let $d_i$ be the linear functional on old coordinates given by differentiating $F$ times the quadratic at $t_i$. Thus $d_i u=F'(t_i)u(t_i)\ne0$. Normalize this functional to $b_i=d_i/\|d_i u\|$. Choose an old functional $a_i$ with
-\[
-               \|a_i u\|=1,\qquad (b_i u)^*a_i u=0 .
-\]
-With $e_i$ an orthonormal basis of a new $\C^l$ orthogonal to $\C^3$, put
-\begin{equation}\label{eq:target}
-    z_\varepsilon(x)=F(x)u(x)+
-          \varepsilon\sum_{i=1}^l L_i(x)(a_i u+e_i).
-\end{equation}
-For every $\varepsilon>0$ the coefficient vectors are independent. We claim that for all sufficiently small $\varepsilon>0$ this target has the required separation.
-
-Suppose otherwise. Along a sequence $\varepsilon\downarrow0$ write
-\begin{equation}\label{eq:dec}
-            \Gamma(z_\varepsilon z_\varepsilon^*)=\sum_j\Gamma(X_j)
-\end{equation}
-in the original monomial coordinates. We suppress dependence on $\varepsilon$. Absorb each weight by scaling the array by its square root. Pass to a subsequence with fixed number and types of summands. Change to the displayed polynomial basis and rescale each new coordinate by $\varepsilon^{-1}$ on rows and columns. On the left the target becomes $z_1$ in this basis. The trace identity bounds every rescaled array. Pass to limits $Y_j$ in these coordinates, so that
-\begin{equation}\label{eq:rescaled}
-           \Gamma(z_1 z_1^*)=\sum_j\Gamma(Y_j).
-\end{equation}
-
-\subsection*{What survives at the old coordinates}
-
-Let $Z_j$ be the old principal block of $Y_j$. In the original, unscaled coordinates the limit of $X_j$ is
-\[
-                     X_j^0(x,y)=F(x)F(y)Z_j(x,y).
-\]
-For the first type, the coefficient matrix of $i(x-y)Z_j(x,y)$ has rank at most two. Indeed this holds after multiplication on both sides by $F$, and multiplication by a nonzero polynomial is injective. The second type stays real on the first factor. The old block of \eqref{eq:rescaled} gives $\Gamma(uu^*)=\sum_j\Gamma(Z_j)$. Applying \eqref{eq:seed} and strict positivity on real symmetric matrices, every nonzero $Z_j$ comes from the first type. Up to changing the sign of that summand,
-\begin{equation}\label{eq:weights}
- Z_j=u^{(j)}u^{(j)*},\quad \Tr_{\C^m}(u^{(j)} u^{(j)*})=\lambda_j P,\quad
- \lambda_j>0,\qquad \sum_{j:Z_j\ne0}\lambda_j^2=1.
-\end{equation}
-Here $u^{(j)}$ denotes a vector polynomial with three coefficients, indexed by the summand. The last equality follows by comparing the squared norms of a diagonal block at any old coordinate of unit target variance. We call these summands active. All other summands are inactive.
-
-For an active summand use \eqref{gh} in size $r$:
-\[
-  X_j(x,y)=g_\varepsilon(x,y)h_\varepsilon(x)h_\varepsilon(y)^*,
- \quad \deg_x g_\varepsilon,\deg_y g_\varepsilon\le\ell-1,
- \quad \deg h_\varepsilon\le r-\ell .
-\]
-Take $\ell$ fixed on a subsequence and normalize the real symmetric $g_\varepsilon$ to coefficient norm one. In these fixed degrees there is a uniform bound
-\begin{equation}\label{eq:prod}
-       \|g\|\,\|h\|^2\le C_r\|g(x,y)h(x)h(y)^*\|
-\end{equation}
-in Euclidean coefficient norms. The product is nonzero for unit factors, so compactness gives the bound. We may therefore take limits $g,h$. The resulting product is the rank-one array $(Fu^{(j)})(Fu^{(j)})^*$. Multiplication by $h$ is injective on scalar polynomials. Consequently the coefficient matrix of $g$ is positive semidefinite of rank one. For a real scalar polynomial $p_j$ we have, after a constant phase change,
-\[
-               g(x,y)=p_j(x)p_j(y),\qquad p_j h=F u^{(j)}.
-\]
-The vector polynomial $u^{(j)}$ has independent coefficients, so its components have no common root. All roots of $p_j$ are simple and belong to the chosen nodes.
-
-\subsection*{A forced equality at each node}
-
-Fix $i$. Denote the coordinate of evaluation at $t_i$ by $n_i$. For every $j$ write
-\[
-     A_j=(Y_j)_{a_i a_i},\qquad B_j=(Y_j)_{n_i a_i},\qquad
-     C_j=(Y_j)_{n_i n_i}.
-\]
-For an active $j$ let $v_j=a_i u^{(j)}$, so $A_j=v_jv_j^*$ and $\|v_j\|^2=\lambda_j$.
-There are two possibilities.
-
-If $p_j(t_i)\ne0$, boundedness of the rescaled diagonal block implies $h_\varepsilon(t_i)=O(\varepsilon)$. Taking a limit of $p_j(t_i)h_\varepsilon(t_i)/\varepsilon$ gives a vector $w_j$ with
-\[
-                  B_j=w_jv_j^*,\qquad C_j=w_jw_j^*.
-\]
-For the first identity evaluate the first variable at $t_i$ and apply the old coordinate to the second. The second-variable factor converges using $p_j h=F u^{(j)}$.
-
-If $p_j(t_i)=0$, the nonzero vector $h(t_i)$ is proportional to $F'(t_i)u^{(j)}(t_i)$ by differentiation. It is perpendicular to $v_j$ by \eqref{eq:weights} and the choice of $a_i$. Both $B_j$ and $C_j$ have range in its span: before taking limits their columns are multiples of $h_\varepsilon(t_i)$. Thus neither contributes to $\tr(A_jB_j)$ or $\tr(A_jC_j)$.
-
-Let $I_i$ comprise just the active indices in the first case. For inactive indices $A_j=0$. The target in \eqref{eq:target} at $\varepsilon=1$ has inner product one between the $a_i$ and $n_i$ vectors. Consequently \eqref{momlist} gives
-\[
-       1=\sum_j\tr(A_j B_j)=\sum_{j\in I_i}\lambda_j v_j^*w_j,
-       \qquad
-       1=\sum_j\tr(A_j C_j)=\sum_{j\in I_i}|v_j^*w_j|^2.
-\]
-Cauchy--Schwarz and \eqref{eq:weights} force $\sum_{j\in I_i}\lambda_j^2=1$. Thus no active $p_j$ vanishes at this node. Applying this at every node makes each $p_j$ constant. Now $h$ has degree $r-1$, forcing $\ell=1$ along the subsequence. Each active $X_j$ is therefore already of rank one before passage to the limit, positive after the sign choice. Write
-\[
-                   Y_j=y_jy_j^*\qquad (j\ \text{active}).
-\]
-
-We record the same equality argument for later use. Write $y_{j,c}$ and $z_c$ for the coefficient vectors of $y_j$ and $z_1$ at a functional $c$, respectively. If $\|z_c\|=1$, $\|y_{j,c}\|^2=\lambda_j$ for active $j$ and $(Y_j)_{cc}=0$ for inactive $j$, then for every coordinate functional $b$,
-\begin{equation}\label{eq:overlap}
-         y_{j,c}^* y_{j,b}=\lambda_j z_c^*z_b
-                  \qquad (j\ \text{active}).
-\end{equation}
-Indeed the traces of the products of blocks $cc,bc$ and $cc,bb$ in \eqref{eq:rescaled} give respectively the inner product of the list $(y_{j,c}^* y_{j,b})_j$ with $(\lambda_j)_j$ and the squared norm of the list, over active indices. They equal $z_c^*z_b$ and $|z_c^*z_b|^2$. This proves \eqref{eq:overlap} by orthogonal projection onto a unit vector. Every old $c$ of unit target variance satisfies the hypotheses.
-
-\subsection*{Detecting the terms lost on restriction}
-
-At node $i$ the unit old coordinate $b_i$ gives $z_{b_i}^*z_{n_i}=0$. Put $T_j=(Y_j)_{n_i b_i}$. By \eqref{eq:overlap} all active terms satisfy $\tr(T_j^2)=0$. An inactive term might still contribute to $\hn{T_j}^2$. The distinction matters: a matrix $vw^*$ between orthogonal unit vectors has trace square zero and squared norm one.
-
-For any unscaled array $X$ of either type and a fixed real $t$, put $R=\partial_y X(t,t)$, differentiating before setting $x=y=t$. Then
-\begin{equation}\label{eq:derivative}
-              \hn{R-R^*}^2\le C_{r,t}\hn{X(t,t)}\hn X .
-\end{equation}
-The norms here refer to the monomial coefficients and to the indicated matrices. For the second type $R$ is Hermitian. For the first type, the assertion is immediate for $X=0$. Otherwise use $X=g(x,y)h(x)h(y)^*$. The term with $\partial_y g$ is Hermitian as $g$ is real. The remaining term gives
-\[
- \hn{R-R^*}^2
- \le 4 |g(t,t)|^2\|h(t)\|^2\|h'(t)\|^2
- =4\hn{X(t,t)}\,|g(t,t)|\,\|h'(t)\|^2.
-\]
-Bound evaluation and differentiation in fixed degrees, then use \eqref{eq:prod}.
-
-For inactive $j$ we have $\hn{X_j}=o(1)$ and $\hn{X_j(t_i,t_i)}=O(\varepsilon^2)$. Thus $R/\varepsilon$ has skew-Hermitian part tending to zero. The derivative in the Lagrange coordinates contributes $O(\varepsilon^2)$ before division, since its first variable has already been evaluated at the node. It follows that
-\[
-    \varepsilon^{-1}\partial_y X_j(t_i,t_i)
-           \longrightarrow \|d_i u\|\,T_j .
-\]
-Consequently each inactive $T_j$ is Hermitian. The target has trace square zero at this block. Applying \eqref{momlist} now gives
-\[
-           0=\sum_j\tr(T_j^2)=\sum_{j\ \mathrm{inactive}}\hn{T_j}^2 .
-\]
-This is where differentiation recovers the missing information.
-
-Finally $\|z_{n_i}\|^2=2$. Comparing the squared norms of the blocks $n_i b_i$ and $n_i n_i$ gives
-\[
-     2=\sum_{j\ \mathrm{active}}\lambda_j\|y_{j,n_i}\|^2,\qquad
-     4=\sum_{j\ \mathrm{active}}\|y_{j,n_i}\|^4
-          +\sum_{j\ \mathrm{inactive}}\hn{(Y_j)_{n_i n_i}}^2 .
-\]
-Equality in Cauchy--Schwarz is forced once more. Thus $\|y_{j,n_i}\|^2=2\lambda_j$ on every active summand and the inactive diagonal blocks vanish. We can use \eqref{eq:overlap} with $c=n_i/\sqrt2$. Doing so at every node proves that each active list of coefficient vectors has Gram matrix $\lambda_j$ times the full target Gram matrix. Its rank is $r$, although these vectors belong to $\C^{r-1}$. This contradiction proves the claimed separation, hence Theorem~\ref{th:last}. Together with Sections~\ref{sec:shift} and \ref{fourth} it completes the proof of Theorem~\ref{th:profile}.\hfill$\square$
-
-\subsection*{Scope of the formal checks}
-
-The supplementary Lean files check the finite equality arguments after the moment identities have been derived. In particular, \texttt{no\_lost\_index} checks the forced equality at a node with the missing entries set to zero. The theorem \texttt{node\_moments\_impossible} takes the mixed block identities, the old diagonal data and the Hermitian derivative tests as hypotheses. It recovers the new diagonals and rules out a decomposition of a full-rank Gram matrix in fewer columns. The polynomial factorization, limiting argument, separation and realization by observables are proved above. The integer calculation in Appendix~\ref{app:cert} is separate.
-
-\section{A spectral application}\label{sec:three}
-
-For a Hermitian matrix $B$ write $\osc(B)=\lambda_{\max}(B)-\lambda_{\min}(B)$. A useful consequence of \eqref{Dgap} is the bound
-\begin{equation}\label{spread}
- \hn{V^*BV-W^*BW}^2
- \le\frac{\osc(B)^2}{2}\sum_{L\in\B}\hn{\Pair(L)}^2
- \qquad(s=1).
-\end{equation}
-Indeed the sum on the right is $\hn D^2$ for \eqref{blockD}. The trace norm of $V^*BV-W^*BW$ is the supremum of $|\tr(D(B\otimes\bar L))|$ over Hermitian contractions $L$. Subtracting the midpoint of the extreme eigenvalues from $B$ leaves this unchanged and bounds the supremum by $\tn D\,\osc(B)/2$. Apply $\tn D\le\sqrt2\hn D$ and the bound of the Hilbert--Schmidt norm by the trace norm.
-
-
-Let $W$ be the sum of $G_2(F)$ over any real orthonormal basis of $\Herm_0(\C^3)$. Then $M_W$ is the identity. By exponent transfer it belongs to every order $p>2$. For $p>2$ set
-\[
- A=\diag(-1,0,1),\qquad C_c=G_p(A)+cW,\qquad
-                \beta=(2^p-4)/6,\quad c\ge0.
-\]
-\begin{theorem}
-The centred cost of $C_c$ is nonnegative on all unassisted mixed inputs exactly for $c\ge3\beta/4$. For $3\beta/4\le c<\beta$ it passes every such test and fails a pure test with a two-dimensional ancilla.
-\end{theorem}
-\begin{proof}
-The nonzero eigendirections of $M_{G_p(A)}$ are
-\[
- V_0=\diag(1,-2,1)/\sqrt6,\qquad V_1=\diag(1,0,-1)/\sqrt2
-\]
-with eigenvalues $-\beta$ and $2^{p-1}$, by \eqref{third}. Since $\osc(V_0)^2/2=3/4$, \eqref{spread} bounds the polar gap below by $(c-3\beta/4)\sum_{L\in\B}\hn{\Pair(L)}^2$. Theorem~\ref{polar} proves sufficiency. Equivalently, one can use the pure-state criterion and Proposition~\ref{neg}. For sharpness take $u=(e_1+e_3)/\sqrt2$, $v=e_2$ and $Z=(uu^*-vv^*)/\sqrt2$. Then $\hn Z=1$, $\tr(V_1Z)=0$ and $(\tr(V_0 Z))^2=3/4$. If $c<\beta$, the direction $V_0$ has negative form value and inertia $(2,1)$, so level two detects it.
-\end{proof}
-
-\section{A dual test and the spectrum of a witness}\label{sec:dual}
-In this section $K$ is any finite-dimensional complex Hilbert space. Let $J$ be the antiunitary $X\mapsto X^*$ on its Hilbert--Schmidt space. Suppose $C=C^*$ and $JCJ=C$. All observable costs have this symmetry. Define the set of one-body potentials
-\[
-    \D_C=\{B=B^*: B\otimes I+I\otimes\bar B\preceq C\}.
-\]
-
-\begin{theorem}\label{dual}
-The centred cost is nonnegative on every pair of states on $K$ if and only if
-\[
-           B\otimes I+I\otimes\bar D\preceq C
-                  \qquad(B,D\in\D_C).
-\]
-Every failure is witnessed by two isospectral states and a pure joint coupling. More precisely, if the displayed inequality fails, a unit vector of negative expectation for its slack gives such a coupling.
-\end{theorem}
-\begin{proof}
-Finite-dimensional quantum Kantorovich duality \cite{dualpaper} expresses $L_C(\rho,\sigma)$ as the supremum of $\tr(B\sigma)+\tr(D\rho)$ over $B\otimes I+I\otimes\bar D\preceq C$. Here the primal is feasible, and sufficiently negative scalar potentials are strictly dual feasible, including when a marginal is singular. Conjugation by $J$ interchanges the two potentials. For a self-coupling their average is feasible and preserves the objective. Consequently
-\[
-                \tfrac12 L_C(\rho,\rho)=\sup_{B\in\D_C}\tr(B\rho).
-\]
-If the operator inequality holds, take its expectation in any coupling, then take separate suprema in $B,D$. This gives the required lower bound. Conversely, suppose the slack has negative expectation in the unit vector corresponding to $X$ with $\tr(X^*X)=1$. The two marginals are $\sigma=XX^*$ and $\bar\rho=\overline{X^*X}$. The cross minimum is at most this trial cost. The two self terms in the last display are at least $\tr(B\sigma)$ and $\tr(D\rho)$. Subtracting gives strict negativity.
-\end{proof}
-With the entries of $C$ as parameters the criterion consists of universal real polynomial inequalities, using principal minors and real and imaginary parts. It gives a finite-dimensional decision criterion without optimization over marginals. Its value for individual families still depends on finding tractable inequalities.
-
-\section{Further questions}
-
-The two sharp thresholds answer sign questions. They give little information about the size of a violation near the last rank. For instance, fix $p>2$ and normalize by $\|C\|_{\op}=1$. Among sums of order-$p$ costs in $\TT_{d-2}$, how large can $-m_{d-1}(C)$ be as a function of $d$? The profile in \eqref{profile} gives explicit gaps at smaller ranks. The passage to the last rank in Section~\ref{sec:extend} uses separation and compactness and gives no useful estimate of this size.
-
-\appendix
 \section{Exact verification of Lemma~\ref{lemma:certificate}}\label{app:cert}
 
 All data needed for the certificate are given here. The accompanying file \texttt{four.py} implements the calculation with integers only. A numerical search suggested the coefficients. The search and its tolerances play no role in the verification.
@@ -877,5 +1154,6 @@ The author set the research direction and requested a stronger theorem with inde
 \bibitem{dualpaper} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Strong Kantorovich duality for quantum optimal transport with generic cost and optimal couplings on quantum bits}, Linear Algebra Appl. (2026), \href{https://doi.org/10.1016/j.laa.2026.04.028}{doi:10.1016/j.laa.2026.04.028}.
 \bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, 2026, \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{open question 2}, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
 \bibitem{stable} Z. Nie, \emph{Ancilla-stable positivity of centred quantum transport costs}, preprint (2026), \href{https://ghoulrabbit.github.io/ancilla-stable-transport/}{paper and source}.
+\bibitem{loja} S. Basu and A. Mohammad-Nezhad, \emph{Improved effective Łojasiewicz inequality and applications}, \href{https://arxiv.org/abs/2211.10034}{arXiv:2211.10034}.
 \end{thebibliography}
 \end{document}

@@ -28,3 +28,9 @@ import RankTest.Cuts
 import RankTest.Expansion
 import RankTest.Transport
 import RankTest.Density
+import RankTest.TwoRanges
+import RankTest.Removal
+import RankTest.Window
+import RankTest.LocalJet
+import RankTest.MomentLimit
+import RankTest.Replica

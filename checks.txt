@@ -24,3 +24,10 @@ python checkshift.py
 1740 comparisons of original coefficient sums, Gram forms and completed squares. Maximum discrepancy 7.82e-14.
 290 equality cases, 290 negative controls after increasing the coefficient by 1e-6.
 40 normalized boundary tests including m=1 transitions. Epsilon zero is a check of the scalar limit only.
+
+python window_checks.py
+18 signed operator reconstructions, padded and full supports, 324 random rank tests and all indicated equality ranks passed
+2020 weighted window selections and 124749 replication budgets passed
+2415 evaluation-pair comparisons and all tested frame bounds passed
+55 transverse jets, rank-raising perturbations and 10 inverse congruences passed
+12 repeated Gram and tensor identities, 5 finite fourth moments passed

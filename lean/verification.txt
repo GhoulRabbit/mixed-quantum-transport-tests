@@ -32,7 +32,13 @@ RankTest/Cuts.lean  SHA-256 c24ae920ec59dcd96a819907e830a31e726c65bebc45dfef8213
 RankTest/Expansion.lean  SHA-256 f92213f87ec81c9256ef73a2f0f8b428c7d1a097f84c59df6d12b8066b2d7c6b
 RankTest/Transport.lean  SHA-256 a0dccfd2394980a601af93c5599cf41c219ab88e3148247a61f70bac559a3716
 RankTest/Density.lean  SHA-256 5edb094cf78f2d4513432735e73f4da04c7f4d8d88f0d7bfa4c42475972653e7
-RankTest.lean  SHA-256 287c35bb50d9f1c7d1d2baef4a1b9d7a3347a86ffa36bcefe5a36e52574c88ac
+RankTest/TwoRanges.lean  SHA-256 ed1dd73810f2e8c7914b9d6b18577c53bf16b879e18c4162272d5f463616b371
+RankTest/Removal.lean  SHA-256 6357887dcfb2e737ea58dcb421d42391d21465964a56ce6da4f3e8f39e2f196b
+RankTest/Window.lean  SHA-256 ada042c49e448f8672f939d6e94f30749b445ee7b8875352e86a578e5ab905fd
+RankTest/LocalJet.lean  SHA-256 8b53a30778e7daa5d9cca0f580d0ece993954a271b39d778de8a6f1eca9ff898
+RankTest/MomentLimit.lean  SHA-256 5e6b9f09d41d70bd7b55918f34fe99c2bcc3a1592c54bc263d1dc49c2abab861
+RankTest/Replica.lean  SHA-256 c4b38cc9a41b0e91cfe58207046d387f597a58cd16e26590b51e2ceaf951ab75
+RankTest.lean  SHA-256 99ee5d69ac447dce9bc3974becab1750fb25074f152ca468b9a90b431bbbd847
 
 LastRank.all_zero  [Classical.choice, Quot.sound, propext]
 LastRank.real_concentration  [Classical.choice, Quot.sound, propext]
@@ -212,6 +218,36 @@ PolarTest.density_columns  [Classical.choice, Quot.sound, propext]
 PolarTest.product_plan  [Classical.choice, Quot.sound, propext]
 PolarTest.density_test  [Classical.choice, Quot.sound, propext]
 PolarTest.density_sufficient  [Classical.choice, Quot.sound, propext]
+RankWindow.exterior  [Classical.choice, Quot.sound, propext]
+RankWindow.trace_bound  [Classical.choice, Quot.sound, propext]
+RankWindow.trace_attain  [Classical.choice, Quot.sound, propext]
+RankWindow.exchange_coeff  [Classical.choice, Quot.sound, propext]
+RankWindow.rescale_norm  [Classical.choice, Quot.sound, propext]
+RankWindow.ambient_norm  [Classical.choice, Quot.sound, propext]
+RankWindow.remove_one  [Classical.choice, Quot.sound, propext]
+RankWindow.remove_compare  [Classical.choice, Quot.sound, propext]
+RankWindow.telescope_step  [Classical.choice, Quot.sound, propext]
+RankWindow.local_step  [Classical.choice, Quot.sound, propext]
+RankWindow.add_steps  [Classical.choice, Quot.sound, propext]
+RankWindow.absorb_steps  [Classical.choice, Quot.sound, propext]
+RankWindow.wide_window  [Classical.choice, Quot.sound, propext]
+RankWindow.pair_selection  [Classical.choice, Quot.sound, propext]
+RankWindow.window_product  [Classical.choice, Quot.sound, propext]
+RankWindow.last_step  [Classical.choice, Quot.sound, propext]
+RankWindow.joint_selection  [Classical.choice, Quot.sound, propext]
+RankWindow.minor_zero  [Classical.choice, Quot.sound, propext]
+RankWindow.inactive_entry  [Classical.choice, Quot.sound, propext]
+RankWindow.transverse_entry  [Classical.choice, Quot.sound, propext]
+RankWindow.longitudinal_entry  [Classical.choice, Quot.sound, propext]
+RankWindow.moment_stability  [Classical.choice, Quot.sound, propext]
+RankWindow.imaginary_defect  [Classical.choice, Quot.sound, propext]
+RankWindow.norm_stability  [Classical.choice, Quot.sound, propext]
+RankWindow.whiten_trace  [Classical.choice, Quot.sound, propext]
+RankWindow.scalar_gap  [Classical.choice, Quot.sound, propext]
+RankWindow.fit_replicas  [Quot.sound, propext]
+RankWindow.absorb_trace  [Classical.choice, Quot.sound, propext]
+RankWindow.trial_ratio  [Classical.choice, Quot.sound, propext]
+RankWindow.frame_ratio  [Classical.choice, Quot.sound, propext]
 
-30 proof modules, one aggregate import, 178 theorems.
+36 proof modules, one aggregate import, 208 theorems.
 Exit status 0.

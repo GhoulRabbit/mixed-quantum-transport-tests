@@ -1,4 +1,4 @@
-"""Numerical checks of the interpolation, moments and tangent terms in Section 8.
+"""Numerical checks of the interpolation, moments and tangent terms in the version 4 interpolation proof.
 
 Run python nodes.py next to four.py with NumPy installed. The polynomial
 identity and the limiting argument are proved in the paper.

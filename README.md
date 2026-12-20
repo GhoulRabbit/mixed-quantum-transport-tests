@@ -1,46 +1,61 @@
 # Sharp pure-state tests for mixed quantum transport costs
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 4.0 · 18 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 5.0 · 20 December 2026
 
-[Paper page](https://ghoulrabbit.github.io/mixed-quantum-transport-tests/) · [PDF](paper.pdf) · [TeX](paper.tex) · [Citation file](CITATION.cff)
+[Paper page](https://ghoulrabbit.github.io/mixed-quantum-transport-tests/) · [Full PDF](paper.pdf) · [TeX source](paper.tex) · [Citation file](CITATION.cff)
 
-## How large must the auxiliary system be for pure states to detect negative centred quantum transport costs on mixed states?
+## How much error can low-rank tests miss in centred quantum transport?
 
-For sums of observable costs, the smallest pure-test auxiliary dimension covering mixed pairs at level s is max{min(s,d−1), min(2s,⌊d/2⌋)}. Whenever the minimum exceeds s, two rank-two states already force the increase. Without an auxiliary system, what is the first marginal rank at which the centred cost can be negative? Pure states suffice for d = 2, 3. In every dimension d ≥ 4 the sharp universal rank threshold is d−1, even at a fixed exponent p > 2. The proof combines an integer certificate in dimension four with interpolation at real nodes. A derivative at each node controls matrix blocks lost on restriction.
+In dimension d, test nonnegativity on all pairs of marginal ranks at most k. Suppose the cost is a finite positive sum of observable costs at a fixed exponent p > 2 and has operator norm one. The worst missed loss on unrestricted pairs vanishes as d grows exactly when k/d tends to one. For d ≥ 9, checking up to rank d−2 leaves a worst error at most 2π²/(d²(d−4)) and at least an inverse power of d. Its exact asymptotic order is open.
 
-This addresses the noncommuting sign problem in [discussion item 2 of Quantum transport cost cones](https://www.evidencepress.org/releases/quantum-transport-cost-cones/). Theorem 1 gives the dimension threshold. Theorems 2 and 4 give the rank results and variational test. Theorem 9 and the appendix settle dimension four. Theorem 11 proves sharpness in every higher dimension via second moments and derivatives at interpolation nodes.
+The proof bounds the cost of deleting a direction in a short spectral arc. For the lower bound, a trace coordinate permits the same small-dimensional obstruction to be repeated, with the negative gap surviving normalization. The result includes restricted failing ranks j through R = min(j,d−1).
 
-## 非交换可观测量的量子输运代价之和何时对混合态非负？纯态检测需要多大的辅助系统？
+## How large an ancilla lets pure states detect failure on mixed states?
 
-给定物理维数 d，混态带 s 维辅助系统，纯态检验所需的最小辅助维数恰为 max{min(s,d−1), min(2s,⌊d/2⌋)}。需要增维时，一对秩二混态就能迫使检验达到这个门槛。完全去掉辅助系统后，二、三维只验纯态即可。从四维起，通用秩门槛恰为 d−1。存在这样的代价，只要任一边的秩小于 d−1 就始终非负，两个边缘态的秩同时达到 d−1 时才出现负值。四维的整数证书配合多项式插值给出所有高维反例。
+At physical dimension d and target auxiliary dimension s, the least auxiliary dimension for pure tests is max{min(s,d−1), min(2s,⌊d/2⌋)}. If the minimum exceeds s, a pair of rank-two states can already force the increase. Without an ancilla, the sharp universal rank threshold is one in dimensions two and three, and d−1 in every dimension d ≥ 4.
+
+The starting question is [research direction 2 in *Quantum transport cost cones*](https://www.evidencepress.org/releases/quantum-transport-cost-cones/). Theorem 5 gives the variational criterion using pairs of maps with the same Gram matrix.
+
+## 非交换可观测量的量子输运代价之和何时对混合态非负？只验低秩态会漏掉多大的负值？
+
+在物理维数 d、辅助维数 s 下，纯态检验所需的最小辅助维数为 max{min(s,d−1), min(2s,⌊d/2⌋)}。撤去辅助系统后，二、三维只需检查纯态。从四维起，精确的通用秩门槛为 d−1。固定 p > 2，把代价算子范数归一化后，如果只检查秩至多为 k 的态对，遗漏的最大负值幅度随维数增长趋于零，当且仅当 k/d 趋于 1。只少检查最后一层时，误差上界为三次倒数阶。下界为某个逆多项式，最优幂次仍然未知。
+
+## In the paper
+
+[Thresholds and exact rank profile](paper.pdf#page=2) · [Bounds for the worst loss](paper.pdf#page=3) · [Variational identity](paper.pdf#page=6) · [Rank deletion and the cubic estimate](paper.pdf#page=14) · [Polynomial separation](paper.pdf#page=21) · [Recovery at each node](paper.pdf#page=24) · [Rank of the failing pair](paper.pdf#page=29) · [Open questions and scope of formal verification](paper.pdf#page=32) · [Integer certificate](paper.pdf#page=36)
 
 ## Verification
 
-The integer certificate in four.py uses the Python standard library. It checks the Schur complement, the real restriction, and all 13,375 accepted boxes by exact Bernstein subdivision. NumPy checks the polynomial reduction, transport identities and higher-dimensional boundary examples.
+The standard-library verifier [four.py](four.py) checks the four-level integer certificate, including 13,375 accepted Bernstein boxes. The NumPy programs check polynomial identities, transport calculations and boundary cases. [window_checks.py](window_checks.py) compares operator spectra, local rank tests and tensor normalizations on finite examples.
 
-A Lean supplement dated 19 December 2026 proves the sufficient direction of Theorem 1 in spectral coordinates. At every auxiliary dimension meeting the bound, the pure tests imply the centred inequality for all pairs of density operators. The proof replaces each trial plan by two self-couplings and then takes an infimum. See [density_sufficient](lean/RankTest/Density.lean) and the [proof guide](lean/README.md).
+Lean proves the sufficient direction of Theorem 1 for the finite spectral model, including the infimum over couplings. The audit covers 208 statements in 36 proof modules. New checks cover scalar estimates for rank deletion, spectral window selection, the local minors, moment stability and the dimension budget for repetition. The rank theorems have partial verification. The full interpolation, separation and realization proofs are in the text.
 
-The 30 modules also check the polar reduction to d−1 columns and selected steps in Sections 6 and 8. The dictionary between tensor states and operator ensembles, the necessity of the threshold and the full sharpness arguments are given in the paper. The supplement leaves the v4.0 manuscript and archive unchanged.
+[Formal proof guide](lean/README.md) · [Sufficient direction](lean/RankTest/Density.lean) · [Audit](lean/verification.txt) · [Integer and numerical results](checks.txt)
 
 ```text
 python four.py
 python crosscheck.py
-python check_transport.py
 python nodes.py
+python check_transport.py
 python checkshift.py
+python window_checks.py
 xelatex paper.tex
 xelatex paper.tex
 xelatex paper.tex
 ```
 
-[Recorded results](checks.txt) · [Lean scope and rebuild](lean/README.md) · [Lean audit](lean/verification.txt). Use Python 3.10 or later with assertions enabled. The recorded floating-point residuals use Python 3.12.14, NumPy 2.3.5 and one OpenBLAS thread (`OPENBLAS_NUM_THREADS=1`). The last digits can vary with the numerical libraries. The TeX source uses Times New Roman and TeX Gyre Termes Math.
+Use Python 3.11 or later with assertions enabled. The recorded numerical output uses Python 3.12.14, NumPy 2.3.5 and one OpenBLAS thread (OPENBLAS_NUM_THREADS=1). The last digits can depend on the numerical libraries. The TeX source uses Times New Roman and TeX Gyre Termes Math.
 
-Astra developed the arguments and examples, wrote the manuscript and the verification programs, and ran the checks. The acknowledgment in the paper details the AI contribution.
+Astra, an AI assistant in OpenAI Codex, developed the proofs and examples, wrote the manuscript and verification programs, and ran the checks. Section 1 and the acknowledgment describe the division of work.
 
 ## Versions and citation
 
-Zirun Nie. Sharp pure-state tests for mixed quantum transport costs. Preprint, version 4.0, 18 December 2026. https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v4.0
+Zirun Nie. Sharp pure-state tests for mixed quantum transport costs. Preprint, version 5.0, 20 December 2026. https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v5.0
+
+PDF SHA-256 for [v5.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v5.0) is 427ccdc0f582c7ac13e7bc4f74ce6e0ec63d08ef8dc1baeacde04aa8b3d122b6.
 
 [Version 1.0, 6 December 2026](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/6637f588162416460b96e8e3834b8e4dc8273357) contains the uniform factor two, its sharpness in dimension 12s, and the dual criterion. [Version 2.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v2.0) determines the threshold for each d and s, proves the canonical self-coupling criterion, and adds the rank constructions and the four-dimensional certificate. [Version 3.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v3.0) resolves the last marginal-rank question in every dimension and adds a partial Lean verification.
 
 [Version 4.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v4.0) adds the sharp coefficient, the scalar Lean proof and the shift comparisons.
+
+The [19 December supplement](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/ba8d5b06e5149debb535131b098ed647c3f1675c) proves the sufficient auxiliary bound in Lean. Version 5.0 adds the normalized profile, quantitative upper and lower bounds, a trace-augmented separation proof, and 30 further formal checks. The earlier archives retain their own texts and proof files.

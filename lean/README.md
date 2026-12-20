@@ -8,7 +8,7 @@ $$
 
 then nonnegativity of the centred cost for all unit-vector pairs at level $t$ implies nonnegativity for every pair of density operators at level $s$. The theorem allows coefficients of either sign. The positive sums of the paper are a special case.
 
-The supplement on the main branch is dated 19 December 2026. The [v4.0 archive](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v4.0) preserves the manuscript and the original 24 lemmas. The current [audit](verification.txt) covers 178 declarations in 30 proof modules. Astra wrote and checked the additional formal proofs.
+Version 5.0 is dated 20 December 2026. The [v4.0 archive](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v4.0) preserves the manuscript and the original 24 lemmas. The current [audit](verification.txt) covers 208 declarations in 36 proof modules. Astra wrote and checked the additional formal proofs.
 
 ## What the statement means
 
@@ -50,7 +50,18 @@ lake env python verify.py
 
 The verifier rebuilds in a temporary directory with warnings as errors and prints the axiom dependencies of each declaration. [verification.txt](verification.txt) records the successful build. An existing installation of the same mathlib commit and toolchain can also supply the dependency paths via LEAN_PATH.
 
-## Earlier checks in Sections 6 and 8
+## Quantitative results in version 5
+
+The following checks in the RankWindow namespace address the new estimates in Sections 5–9.
+
+* [TwoRanges](RankTest/TwoRanges.lean) checks the exterior-product identity after expanding pairings into real and imaginary parts, the two-variable trace inequality and the normalization algebra. It assumes the trace and sector data in the text.
+* [Removal](RankTest/Removal.lean) proves the scalar rank-removal inequalities, the telescoping step and the finite-sum absorption bounds. The stationary inequality from the minimizing pair is an input.
+* [Window](RankTest/Window.lean) selects a pair under two finite budgets, proves the polynomial inequality for the last step and handles the longer windows after the subspace estimates.
+* [LocalJet](RankTest/LocalJet.lean) checks the exact rank-two implications of the three displayed scalar minors. The approximations and passage to small errors use the text.
+* [MomentLimit](RankTest/MomentLimit.lean) bounds individual defects by total moment errors, and checks the whitening trace and final scalar separation inequalities.
+* [Replica](RankTest/Replica.lean) proves the joint integer rank budget, the trace absorption inequality, normalization of the trial and the scalar coefficient of the finite fourth-moment construction.
+
+## Earlier checks of the shift and the version 4 interpolation proof
 
 * [ShiftBound](RankTest/ShiftBound.lean) verifies equations (22)–(23) in scalar coordinates. The first row direction is the first basis vector, x is the corresponding diagonal of the remaining Gram matrix, d lists the other diagonal entries, and y is the squared norm of its off-diagonal entries. The program verifies the algebraic bound, sharpness and strict decrease. Factoring a matrix, choosing the basis, and realizing the equality cases in n rows are proved on paper.
 
@@ -59,4 +70,4 @@ The verifier rebuilds in a temporary directory with warnings as errors and print
 * [Nodes](RankTest/Nodes.lean) combines these arguments. In node_moments_impossible, J and K index the active and inactive terms respectively. Y is the list of active coefficient matrices with one vector per row. G is the Gram matrix of the rescaled target. Its size is r and each Y has m columns, with m < r. The inactive blocks are D. The weights w are positive and have sum of squares one. The target diagonal entries s are positive. The lists x are the corresponding active squared norms.
 * CoordinateTest allows the old diagonal condition or the measurements at a new node. For the latter, T is the inactive cross block at the normalized derivative. It is assumed Hermitian with total trace square zero. Two squared norm comparisons include the contributions of T and D. The remaining two identities hm and hn are the mixed traces for the blocks (aa,ba) and (aa,bb). The argument first determines x and the inactive diagonals. It then recovers every Gram entry and derives the dimension contradiction.
 
-The polynomial factorization, positivity of the four-level seed, extraction of limits, analytic estimate (36), extraction of the finite hypotheses from those limits, and realization of the sharpness examples by positive sums of observable costs are outside the Lean files. The integer verification of the certificate is in [four.py](../four.py).
+The polynomial factorization, positivity of the four-level seed, extraction of limits, extraction of the finite hypotheses from those limits, and realization of the sharpness examples by positive sums of observable costs are outside the Lean files. The integer verification of the certificate is in [four.py](../four.py).
