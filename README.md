@@ -52,7 +52,7 @@ Astra, an AI assistant in OpenAI Codex, developed the proofs and examples, wrote
 
 Zirun Nie. Sharp pure-state tests for mixed quantum transport costs. Preprint, version 5.0, 20 December 2026. https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v5.0
 
-PDF SHA-256 for [v5.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v5.0) is 427ccdc0f582c7ac13e7bc4f74ce6e0ec63d08ef8dc1baeacde04aa8b3d122b6.
+PDF SHA-256 for [v5.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v5.0) is 229d420c2fe5bf080bb0d51712c59e32aca16bf34c0f50e70a57bf53504c6d75.
 
 [Version 1.0, 6 December 2026](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/6637f588162416460b96e8e3834b8e4dc8273357) contains the uniform factor two, its sharpness in dimension 12s, and the dual criterion. [Version 2.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v2.0) determines the threshold for each d and s, proves the canonical self-coupling criterion, and adds the rank constructions and the four-dimensional certificate. [Version 3.0](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v3.0) resolves the last marginal-rank question in every dimension and adds a partial Lean verification.
 

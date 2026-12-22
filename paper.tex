@@ -129,7 +129,7 @@ The first difficulty is visible already at rank three in dimension four. The con
 These questions concern the sign problem for noncommuting sums in item 2 of the research directions of \cite{anon}. The companion paper \cite{stable} studies pure tests after changing the auxiliary dimension. Here we vary the ranks of the actual marginals, so the minimization over couplings is essential. The earlier versions of this paper established the qualitative thresholds and the polar formula. This version gives the normalized profile \eqref{profile}, the bounds \eqref{acc}--\eqref{eq:last} and a new proof of the higher-dimensional separation. Appendix~\ref{sec:shift} retains the explicit coefficient for two overlapping embeddings from version 4.
 
 \subsection*{Methodology and AI declaration}
-The author set the research direction and requested successively stronger results and independent checks. Astra, an AI assistant in OpenAI Codex, selected the specific question, searched the literature, developed the constructions and proofs, wrote the text and prepared and ran the verification programs. This includes the numerical search for the four-dimensional certificate and the subsequent proof by integer arithmetic. The same division of work applies to the present revision. The version 4 session recorded \texttt{gpt-6.3-astra}. We use no model identifier for sessions without a confirmed version.
+I set the research direction and requested successively stronger results and independent checks. Astra, an AI assistant from OpenAI, selected the specific question, searched the literature, developed the constructions and proofs, wrote the text and prepared and ran the verification programs. This includes the numerical search for the four-dimensional certificate and the subsequent proof by integer arithmetic. The same division of work applies to the present revision. The version 4 session recorded \texttt{gpt-6.3-astra}. We use no model identifier for sessions without a confirmed version.
 
 \noindent\textit{Data and code.}
 The \href{https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v5.0}{versioned repository} contains the integer verifier, independent checks, Lean sources and recorded results. Appendix~\ref{app:cert} gives the full certificate and verification procedure. No external dataset is required.
@@ -261,7 +261,7 @@ Finally let $b=\lfloor d/2\rfloor$. On a negative plane for $q_C$, each nonzero 
 
 Since the pure-state hierarchy stabilizes at $d-1$, these two bounds give the sufficient direction of \eqref{threshold}. In particular no auxiliary system is needed when $s=1$ and $d\le3$.
 
-\subsection*{Producing forms with a prescribed exponent}
+\subsection*{Construction of forms with a prescribed exponent}
 
 We give the realization details to keep all the counterexamples inside one chosen cone of observable costs. We use the following exponent transfer from \cite{anon}. If $0<\alpha<p$, a finite sum of order-$\alpha$ costs is also a finite sum of order-$p$ costs. To recall the proof, averaging $|\sin(tx+\theta)-\sin(ty+\theta)|^p$ over a uniform angle and integrating against $t^{-1-\alpha}\,dt$ on $(0,\infty)$ gives a positive constant times $|x-y|^\alpha$. Translation invariance of the angle and rescaling $t$ give the formula. Integrability at zero uses $p>\alpha$.
 
@@ -430,7 +430,7 @@ also holds on the entire space. Equality holds for $D_0=Z$ extended by zero, sin
 \]
 Divide by this norm in \eqref{eq:short} and use Theorem~\ref{polar} to obtain \eqref{profile}.
 
-\section{The error from omitting high ranks}\label{sec:delete}
+\section{Approximation error from rank truncation}\label{sec:delete}
 
 Fix $\|C\|_{\op}\le1$, $C\in\TT_k$, and write $L_j=-m_j(C)$. These numbers increase weakly from zero to at most one. We first show that
 \begin{equation}\label{eq:full}
@@ -546,7 +546,7 @@ Write this ratio as $b/a$ in lowest terms. Polynomial divisibility gives $p_1=a 
 \end{equation}
 The coefficient matrix of $g$ is real symmetric of size $\ell$, and $h$ has degree at most $3-\ell$. A constant ratio would give $D=0$, so $\ell=1,2,3$ exhaust the cases. This restriction on the common factor is the reason a finite certificate is feasible.
 
-\subsection*{A form that distinguishes the three cases}
+\subsection*{A separating form on Hermitian matrices}
 
 For $a>b$ set $R_{ab}=E_{ab}+E_{ba}$ and $I_{ab}=i(E_{ab}-E_{ba})$. Use the following real basis $(A_j)_{j=0}^8$ of $\Herm(\C^3)$.
 \[
@@ -613,7 +613,7 @@ for node index $i_0$. The geometric sum gives the interpolation identities. In b
 
 We will say that a bound is polynomial if it is at most $C r^a$ for absolute constants. Both basis maps and their inverses have polynomial norm. Indeed evaluation costs at most $\sqrt{r+1}$ by the Fourier basis. Subtract the cardinal interpolant to leave a form vanishing at all the nodes, hence divisible by $F$. Multiplication by $F$ in Fourier coefficients is a difference of shifts separated by $l$ places, up to a constant factor. Its inverse on its range costs at most $2(r+1)$ by summation. Evaluation of Taylor coefficients of orders zero through two at $n_i+t e'(i\pi/l)$ costs polynomial norm as well, by differentiating the Fourier monomials.
 
-\subsection*{Choice of the target}
+\subsection*{Construction of the target matrix}
 
 Take the matrix $P$ of Lemma~\ref{lemma:certificate} and $U=P^{1/2}$. Regard its rows $u_0,u_1,u_2$ as coefficient vectors in the first three coordinates of $\C^r$, written as columns when taking outer products. In particular the matrix of partial traces of their outer products is $UU^*=P$. For each node, differentiation of the three old forms in the preceding local parameter gives a real row $b_i^0$, equal to $l(-1)^i$ times evaluation on the quadratic monomials. Set $b_i=b_i^0/\|b_i^0 U\|$. Choose a row $a_i$ such that $a_i U$ is a unit vector perpendicular to $b_i U$. The rows $a_i,b_i$ have bounded norm since $U$ is fixed and invertible. With $A$ the matrix of rows $a_i$ set
 \[
@@ -671,7 +671,7 @@ For $j\in I$ the rank distance in the first test is now at most $2\tau$. Apply t
 \]
 The moments of $\widetilde X_j$ still add up to those of $\widetilde X_*$ up to negligible errors, since $S$ has polynomial norm. In these coordinates $K_m(Y_j)$ has kernel $i(x_2y_1-x_1y_2)X_j(x,y)$, with the input basis used for $X_j$. In particular the rank error before rescaling is $O(\tau)$ times a polynomial even in the output coefficient basis. No inverse power of $\varepsilon$ has entered the comparison of moments.
 
-\subsection*{Restriction to the three old coordinates}
+\subsection*{Restriction to the original three coordinates}
 
 Write $D_j$ for the old $3$-by-$3$ block array of $\widetilde X_j$. The old output corner of the kernel is $i(x-y)D_j(x,y)$ in affine coordinates after removing $F$ in each variable, up to a negligible error. Indeed the other terms contain a factor $\varepsilon$ and changing bases has polynomial cost. For a first-type generator that corner is therefore negligibly close to rank at most two. For a second-type generator $D_j$ is real symmetric.
 
@@ -909,7 +909,7 @@ into the first summand. Their common Gram matrix is $G=(T^*T\otimes I_{N_0})/(2r
 \]
 The factor $N_0$ cancels on normalizing. Dividing also by the cost norm gives a loss at least $c_2\eta r^{-M_2}$ with absolute $c_2>0,M_2\ge1$. This uses only the polynomial upper bound for $\|T\|_{\op}$.
 
-\subsection*{Choosing the two dimensions}
+\subsection*{Dimension parameters for the rank constraints}
 
 If $R=2$, use \eqref{profile} with $r=2,t=1$, noting $1-2^{-(p-2)}\ge\eta/2$. Otherwise $R\ge3$. We choose $r,N_0$ to satisfy
 \[
@@ -923,7 +923,7 @@ For $R-k<4$ take $N_0=1$ and $r=R$. Otherwise put
 \]
 Now $(r-1)N_0\ge k$ and $rN_0\le k+3N_0$. The remaining bounds follow from $4N_0\le R-k\le8N_0$. Theorem~\ref{polar} gives the lower bound of \eqref{acc} and hence proves Theorem~\ref{th:accuracy}. In particular $k=j-1$, $2\le j\le d-1$, gives every strict inclusion in Theorem~\ref{th:profile}. The equality at $d-1$ follows from \eqref{eq:full}.
 
-\section{A spectral application}\label{sec:three}
+\section{A spectral oscillation bound}\label{sec:three}
 
 For a Hermitian matrix $B$ write $\osc(B)=\lambda_{\max}(B)-\lambda_{\min}(B)$. A useful consequence of \eqref{Dgap} is the bound
 \begin{equation}\label{spread}
@@ -975,7 +975,7 @@ If the operator inequality holds, take its expectation in any coupling, then tak
 \end{proof}
 With the entries of $C$ as parameters the criterion consists of universal real polynomial inequalities, using principal minors and real and imaginary parts. It gives a finite-dimensional decision criterion without optimization over marginals. Its value for individual families still depends on finding tractable inequalities.
 
-\section{Two questions on the size of the loss}
+\section{Open problems on the order of the loss}
 
 Fix $p>2$. Is $W_p(d;d-2,d)$ of order $d^{-3}$? The upper bound uses only the interaction of two consecutive eigenvectors with a hyperplane. The construction for the lower bound loses powers in the separation and in converting the separating functional into observables. A related question is whether $W_p(d;k,d)$ is comparable to $((d-1-k)/d)^3$ throughout $1\le k\le d-2$. When the failing rank is at most half the dimension, the disjoint construction shows a linear dependence on the omitted fraction instead.
 
@@ -1088,7 +1088,7 @@ Finally add to the form a large multiple of $\hn{\operatorname{proj}_{\cL^\perp}
 
 All data needed for the certificate are given here. The accompanying file \texttt{four.py} implements the calculation with integers only. A numerical search suggested the coefficients. The search and its tolerances play no role in the verification.
 
-\subsection*{The matrix}
+\subsection*{The certificate matrix}
 
 Use the following upper triangle, reflecting across the diagonal. Let $C$ be the trailing $8$-by-$8$ block and $b$ the first column below the corner. Set the missing entry to $b^{\mathsf T}C^{-1}b$. The verification code multiplies the entire matrix by $\det C$ to clear denominators.
 \[
@@ -1108,7 +1108,7 @@ Use the following upper triangle, reflecting across the diagonal. Let $C$ be the
 \]
 The leading principal minors of $C$ are positive. Thus $M$ is positive semidefinite by the Schur complement and has null vector $z=(1,-C^{-1}b)$. Obtain $P$ from $\tau(P)=2z$. Its diagonal entries are $2z_0,2z_1,2z_4$ and its lower entries in positions $10,20,21$ are $z_2+i z_3,z_5+i z_6,z_7+i z_8$. All leading minors of the realification of $P$ are positive. The same test on the six real basis elements in the list $(A_j)$ verifies positive definiteness of the restriction of $q_M$. These are the first checks in \texttt{form} and \texttt{real\_test}.
 
-\subsection*{Two polynomial boxes}
+\subsection*{Two polynomial parameter domains}
 
 By dividing by the larger diagonal entry and possibly reversing the two indices, every nonzero positive semidefinite $S$ has one of the forms $S_0$ or $S_1$ up to scale, where
 \[
@@ -1144,9 +1144,8 @@ The numbers of accepted boxes for $S_0,S_1$ are respectively $4454$ and $8921$, 
 
 \Needspace{8\baselineskip}
 \section*{Acknowledgment}
-The author set the research direction and requested a stronger theorem with independently checkable proofs. The author thanks Astra, an AI assistant in OpenAI Codex, for selecting the specific question, developing the proofs, writing the manuscript and running the checks. The Methodology subsection of Section~1 details the division of work.
+I set the research direction and requested a stronger theorem with independently checkable proofs. I thank Astra, an AI assistant from OpenAI, for selecting the specific question, developing the proofs, writing the manuscript and running the checks. The Methodology subsection of Section~1 details the division of work. \Needspace{6\baselineskip}
 
-\Needspace{6\baselineskip}
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{dpt} G. De Palma and D. Trevisan, \emph{Quantum optimal transport with quantum channels}, Ann. Henri Poincaré \textbf{22} (2021), 3199--3234, \href{https://doi.org/10.1007/s00023-021-01042-3}{doi:10.1007/s00023-021-01042-3}.
