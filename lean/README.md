@@ -8,9 +8,9 @@ $$
 
 then nonnegativity of the centred cost for all unit-vector pairs at level $t$ implies nonnegativity for every pair of density operators at level $s$. The theorem allows coefficients of either sign. The positive sums of the paper are a special case.
 
-Version 5.0 is dated 20 December 2026. The [v4.0 archive](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v4.0) preserves the manuscript and the original 24 lemmas. The current [audit](verification.txt) covers 208 declarations in 36 proof modules. Astra wrote and checked the additional formal proofs.
+Version 5.0 is dated 20 December 2026. The [v4.0 archive](https://github.com/GhoulRabbit/mixed-quantum-transport-tests/tree/v4.0) preserves the manuscript and the original 24 lemmas. The current [audit](verification.txt) covers 208 declarations in 36 proof modules. Astra, an AI assistant from OpenAI, wrote and checked the additional formal proofs.
 
-## What the statement means
+## The pure-state test in Hilbert–Schmidt coordinates
 
 At level $s$ the space consists of $s$ copies of the physical space. A joint vector is an operator $X$. We work in the Hilbert–Schmidt coordinates of Section 1. Each observable contributes
 
@@ -25,7 +25,7 @@ A plan is a finite family of operators $X_i$ with $\sum_i X_i X_i^*=R$ and $\sum
 
 The interface with the tensor formulation uses the usual finite-dimensional identification of joint vectors with operators and the spectral decomposition of a positive joint state into a finite ensemble. These identifications and attainment of the minimum are outside the formal statement. [Transport](RankTest/Transport.lean) proves the result for every pair admitting a plan. [Density](RankTest/Density.lean) treats all positive semidefinite Hermitian operators of trace one. It constructs a plan by taking all pairs of columns of two spectral decompositions, so the final theorem has no feasibility or optimizer hypothesis.
 
-## How the proof works
+## Structure of the proof
 
 1. [Spectral](RankTest/Spectral.lean), [Cuts](RankTest/Cuts.lean) and [Expansion](RankTest/Expansion.lean) reduce the spectral energy to a signed sum of squared commutators. For each ordered pair of indices use their two indicator functions and the sum of the indicators. The cross term recovers the off-diagonal entry. This identity holds at every auxiliary multiplicity with the same physical operators and weights.
 2. [Support](RankTest/Support.lean) and [PureCost](RankTest/PureCost.lean) show that all operators in a plan for a pure pair are proportional to the product vector. The cost of the product gives the one-column test. [Decompose](RankTest/Decompose.lean) and [Auxiliary](RankTest/Auxiliary.lean) identify that test with nonnegativity on traceless Hermitian matrices whose positive and negative indices are both at most $t$.
